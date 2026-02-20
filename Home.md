@@ -1,60 +1,184 @@
-# 🏗️ MSP Architect 2026: DevOps Lab 인프라 구축
+# 🏗️ MSP Architect 2026: DevOps Lab (On-Prem GitOps Platform)
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.28-blue?logo=kubernetes)
-![GitOps](https://img.shields.io/badge/GitOps-ArgoCD-ef7b4d?logo=argo)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm%20v1.28-blue?logo=kubernetes)
+![GitOps](https://img.shields.io/badge/GitOps-Argo%20CD-ef7b4d?logo=argo)
 ![GitLab](https://img.shields.io/badge/CI%2FCD-GitLab-fc6d26?logo=gitlab)
+![Observability](https://img.shields.io/badge/Observability-Prometheus%20%2B%20Loki-5c6ac4)
 
-## 📖 프로젝트 개요 (Overview)
-본 위키는 **Google Online Boutique** 마이크로서비스 데모 애플리케이션을 기반으로, 온프레미스(On-Premise) 환경에서 **Kubernetes + GitLab + Argo CD 기반 GitOps 배포 체계**를 구축하는 프로젝트의 공식 기술 문서입니다. 
-
-단순한 컨테이너 배포를 넘어, 실무 수준의 CI/CD 분리 및 관찰 가능성(Observability) 확보를 목표로 합니다.
-
----
-
-## 🎯 핵심 목표 (Core Objectives)
-1. **온프레미스 K8s 자력 구축:** 클라우드 의존성 없이 Kubeadm, MetalLB, Ingress-NGINX를 활용한 베어메탈/VM 기반 클러스터링.
-2. **완전한 GitOps 파이프라인:** GitLab CI(이미지 빌드/Push)와 Argo CD(K8s 동기화)의 역할을 완벽히 분리한 불변성(Immutable) 배포 구현.
-3. **관찰 가능성 및 SRE 확보:** Prometheus, Loki, Grafana를 통합하여 메트릭과 로그 모니터링 체계 구축 및 부하 테스트(HPA) 검증.
+> **목적:** 온프레미스 환경에서 **GitLab CI + Container Registry + Argo CD 기반 GitOps 배포 체계**를 구축하고,  
+> **관찰 가능성(Observability) + 운영 증빙(Evidence)**까지 포함한 실무형 DevOps 플랫폼을 문서화합니다.
 
 ---
 
-## 📂 핵심 설계 문서 (Architecture & Design)
-실무 운영 환경을 고려한 인프라 및 애플리케이션 설계 문서를 제공합니다. 상세 내용을 확인하려면 아래 링크를 클릭하세요.
+## 📌 Executive Summary
 
-| 분류 | 문서 명칭 | 핵심 내용 요약 |
-|:---:|---|---|
-| 🖥️ | [**User Interface (UI)**](User-Interface) | 프론트엔드 메인 화면 및 주요 마이크로서비스 연동 UI 흐름도 |
-| 🔌 | [**API Specification**](API-Specification) | MSA 서비스 간 gRPC / REST 통신 규격 및 엔드포인트 |
-| 💾 | [**Data Architecture (ERD)**](Data-Architecture) | Redis, JSON 등 서비스별 독립 데이터 저장소 구조 |
-| ☁️ | [**Infrastructure Architecture**](Infrastructure-Architecture) | Kubeadm 클러스터 구성, 네트워크 및 노드 아키텍처 |
-| 🚀 | [**Application Architecture**](Application-Architecture) | GitLab CI와 Argo CD를 연동한 파이프라인 흐름도 |
+이 위키는 **Google Online Boutique** 마이크로서비스 애플리케이션을 기준으로, 아래 목표를 검증하는 공식 기술 문서입니다.
+
+- **On-Prem Kubernetes 자력 구축** (kubeadm 기반)
+- **CI(빌드/푸시)와 CD(동기화/배포)의 역할 분리**
+- **GitOps 기반 선언적 배포 + 롤백 가능성 확보**
+- **Prometheus / Loki / Alertmanager 기반 운영 가시성 확보**
 
 ---
 
-## 🗺️ 진행 로드맵 (Roadmap & Milestones)
-현재 프로젝트의 구축 단계입니다. 상세 일정과 작업 내역은 칸반 보드에서 관리됩니다.
+## 🧭 Quick Navigation
 
-- [x] **Phase 0.** Foundation (네트워크 및 기본 환경 구성)
-- [ ] **Phase 1.** Platform (사설 GitLab + Registry 구축)
-- [ ] **Phase 2.** Kubernetes Cluster (Kubeadm + CNI + Storage)
-- [ ] **Phase 3.** Gateway & Argo CD (MetalLB, Ingress, ArgoCD)
-- [ ] **Phase 4.** GitOps 설계 (Kustomize 배포 구조화)
-- [ ] **Phase 5.** CI/CD 파이프라인 자동 연동
-- [ ] **Phase 6.** Observability (모니터링 및 알림 스택)
-- [ ] **Phase 7.** Advanced (Terraform, HPA, 부하테스트)
-
----
-
-## 🗃️ 저장소 분리 전략 (Repository Strategy)
-안전한 GitOps 운영을 위해 소스코드와 배포 매니페스트 저장소를 엄격히 분리합니다.
-* 📦 **`app-repo`**: 애플리케이션 소스 코드 및 GitLab CI 파이프라인 (`.gitlab-ci.yml`) 보관
-* ⚙️ **`gitops-repo`**: Kustomize 기반의 Kubernetes 배포 선언 상태(Manifests) 보관 (Argo CD 감시 대상)
+| 영역 | 설명 | 링크 |
+|---|---|---|
+| 🏗️ Architecture | 인프라/앱/네트워크/보안 설계 문서 | [Architecture Index](Architecture-Index) |
+| 🚀 Build & Deploy | Phase 0~5 구축 절차 및 배포 흐름 | [Build & Deploy Index](Build-Deploy-Index) |
+| 🛠️ Operations | 운영 절차, 롤백, 장애 대응 Runbook | [Operations Index](Operations-Index) |
+| 📊 Observability | 모니터링/로그/알림 설계 및 설정 | [Observability Index](Observability-Index) |
+| ✅ Validation & Evidence | 배포 성공/장애복구/테스트 증빙 모음 | [Evidence Index](Evidence-Index) |
+| 🧾 Engineering Records | ADR, Troubleshooting, Postmortem | [Engineering Records](Engineering-Records) |
 
 ---
 
-## 🛠️ 주요 기술 스택 (Tech Stack)
-* **Platform & CI:** `GitLab`, `GitLab Container Registry`, `GitLab Runner`
-* **Orchestration & CD:** `Kubernetes (kubeadm)`, `Argo CD`, `Kustomize`
-* **Network:** `MetalLB (L2)`, `Ingress-NGINX`
-* **Observability:** `Prometheus`, `Grafana`, `Loki`, `Alertmanager`
+## 🧱 System Overview
+
+### Platform Components
+- **Mini PC (Platform Node)**
+  - GitLab (SCM + CI)
+  - GitLab Container Registry
+  - GitLab Runner
+- **Local VM Cluster (kubeadm)**
+  - Control Plane x1
+  - Worker x2
+  - Ingress-NGINX / Argo CD / App Workloads
+- **GitOps**
+  - `app-repo`: application source + CI pipeline
+  - `gitops-repo`: kustomize manifests (Argo CD watches)
+- **Observability**
+  - Prometheus, Alertmanager, Loki
+  - Grafana (dashboard & log query)
+  - Slack (alert delivery)
+
+---
+
+## 🎯 Engineering Objectives
+
+### 1) Immutable Delivery
+- 이미지 태그는 **`commit SHA` 기반**으로 관리
+- `latest` 태그 사용 금지 (재현성/롤백성 확보)
+
+### 2) CI/CD Responsibility Separation
+- **GitLab CI**: Build / Test / Push / GitOps repo update
+- **Argo CD**: 선언 상태(sync) 기반 배포
+- 배포 권한과 빌드 권한을 분리하여 운영 안정성 확보
+
+### 3) Evidence-Driven Operations
+- “구축 완료”가 아니라 **검증 가능한 증빙** 중심
+- 배포 흐름, 장애 복구, 알람 수신, 대시보드 스크린샷 기록
+
+---
+
+## 🗂️ Documentation Map
+
+### Architecture
+- [Infrastructure Architecture](Infrastructure-Architecture)
+- [Application Architecture](Application-Architecture)
+- [Network Architecture](Network-Architecture)
+- [Security Architecture](Security-Architecture)
+- [Data Architecture (ERD)](Data-Architecture)
+- [API Specification](API-Specification)
+- [UI / User Flows](User-Interface)
+
+### Build & Deploy
+- [Phase 0 - Environment Foundation](Phase-0-Foundation)
+- [Phase 1 - GitLab / Registry / Runner](Phase-1-Platform)
+- [Phase 2 - Kubernetes Cluster (kubeadm)](Phase-2-Kubernetes-Cluster)
+- [Phase 3 - Ingress + Argo CD](Phase-3-Gateway-ArgoCD)
+- [Phase 4 - GitOps Repo Design (Kustomize)](Phase-4-GitOps-Structure)
+- [Phase 5 - CI/CD Pipeline Integration](Phase-5-CI-CD-Integration)
+
+### Operations & Reliability
+- [Operations Runbook](Operations-Runbook)
+- [Release Procedure](Release-Procedure)
+- [Rollback Procedure](Rollback-Procedure)
+- [Incident Response](Incident-Response)
+- [Troubleshooting Log](Troubleshooting-Log)
+
+### Observability
+- [Monitoring Architecture](Monitoring-Architecture)
+- [Dashboards](Dashboards)
+- [Alerts & Routing (Alertmanager → Slack)](Alerts-Routing)
+- [Logging (Loki / Promtail)](Logging-Architecture)
+
+### Validation & Evidence
+- [Deployment Flow Evidence](Deployment-Flow-Evidence)
+- [Load Test & HPA Validation](LoadTest-HPA-Validation)
+- [Recovery / Rollback Evidence](Recovery-Evidence)
+- [Screenshots Index](Screenshots-Index)
+
+### Engineering Records
+- [ADR Index](ADR-Index)
+- [Decision Log](Decision-Log)
+- [Postmortems](Postmortems)
+
+---
+
+## 📈 Program Status (Roadmap Dashboard)
+
+| Phase | Name | Status | Exit Criteria |
+|---|---|---:|---|
+| Phase 0 | Foundation | ✅ Done | 네트워크/시간 동기화/기본 환경 준비 완료 |
+| Phase 1 | Platform (GitLab/Registry/Runner) | ✅ Done / 🔄 In Progress | Registry push/pull + Runner pipeline 실행 |
+| Phase 2 | Kubernetes Cluster (kubeadm) | ✅ Done | 3 nodes Ready + kube-system 정상 |
+| Phase 3 | Gateway & Argo CD | ✅ Done | Ingress 외부접속 + Argo UI + repo 연결 |
+| Phase 4 | GitOps Repo Design | ✅ Done | Kustomize overlay 구조 + Argo App 연결 |
+| Phase 5 | CI/CD Integration | 🔄 In Progress | push → CI → gitops update → Argo sync 자동 |
+| Phase 6 | Observability & Alerts | ⏳ Planned | 대시보드 + 알람 3개 + Slack 수신 |
+| Phase 7 | Advanced Validation | ⏳ Planned | 부하테스트 / HPA / 장애복구 검증 |
+
+---
+
+## 🗃️ Repository Strategy
+
+### `app-repo` (Source of Build)
+애플리케이션 소스코드 및 CI 파이프라인을 관리합니다.
+
+**Contains**
+- Application source
+- Dockerfile(s)
+- `.gitlab-ci.yml`
+- Tests / build scripts
+
+### `gitops-repo` (Source of Deployment Truth)
+Kubernetes 배포 선언 상태를 관리하며, Argo CD의 감시 대상입니다.
+
+**Contains**
+- `base/`
+- `overlays/dev`
+- Kustomize image tag updates
+- Namespace / ingress / deployment manifests
+
+---
+
+## 🔐 Security & Secret Management (Summary)
+
+- 토큰/비밀번호/인증서/내부 IP는 **문서에 값 그대로 기록하지 않음**
+- `.env`, kubeconfig, PAT, deploy token은 **Git commit 금지**
+- Registry / GitOps 인증은 Kubernetes Secret 및 GitLab Token 정책으로 관리
+- 상세 정책은 [Security Notes](Security-Notes) 참조
+
+---
+
+## ✅ Evidence-First Completion Criteria
+
+이 프로젝트는 “설치 완료”보다 아래 증빙을 기준으로 완료를 판단합니다.
+
+- [ ] `code push → CI success → registry push → gitops commit → Argo sync → pod restart` 전체 흐름 캡처
+- [ ] Argo CD diff / sync history / rollback 화면 캡처
+- [ ] Grafana dashboard 1개 이상 + Loki 로그 조회 캡처
+- [ ] Alertmanager firing & resolve + Slack 수신 캡처
+- [ ] Troubleshooting 문서에 실제 이슈/원인/해결 기록
+
+---
+
+## 👤 Document Ownership
+
+- **Owner:** MSP Architect 2026 (DevOps Lab)
+- **Audience:** Infra / DevOps / Platform Engineering learners & reviewers
+- **Last Updated:** YYYY-MM-DD
+- **Status:** In Progress
