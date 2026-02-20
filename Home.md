@@ -31,7 +31,7 @@
 | 🛠️ Operations | 운영 절차, 롤백, 장애 대응 Runbook | [Operations Index](OperationsRunbook) |
 | 📊 Observability | 모니터링/로그/알림 설계 및 설정 | [Observability Index](Observability-Index) |
 | ✅ Validation & Evidence | 배포 성공/장애복구/테스트 증빙 모음 | [Evidence Index](Evidence-Index) |
-| 🧾 Engineering Records | ADR, Troubleshooting, Postmortem | [Engineering Records](Engineering-Records) |
+| 🧾 Engineering Records | ADR, Troubleshooting, Postmortem | [Engineering Records](TroubleshootingLog) |
 
 ---
 
