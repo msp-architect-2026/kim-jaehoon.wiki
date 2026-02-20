@@ -26,12 +26,12 @@
 
 | 영역 | 설명 | 링크 |
 |---|---|---|
-| 🏗️ Architecture | 인프라/앱/네트워크/보안 설계 문서 | [Architecture Index](https://github.com/msp-architect-2026/kim-jaehoon/wiki/ArchitectureIndex) |
+| 🏗️ Architecture | 인프라/앱/네트워크/보안 설계 문서 | [Architecture Index](ArchitectureIndex) |
 | 🚀 Build & Deploy | Phase 0~5 구축 절차 및 배포 흐름 | 준비중 |
-| 🛠️ Operations | 운영 절차, 롤백, 장애 대응 Runbook | [Operations Runbook](https://github.com/msp-architect-2026/kim-jaehoon/wiki/OperationsRunbook) |
+| 🛠️ Operations | 운영 절차, 롤백, 장애 대응 Runbook | [Operations Runbook](OperationsRunbook) |
 | 📊 Observability | 모니터링/로그/알림 설계 및 설정 | 준비중 |
 | ✅ Validation & Evidence | 배포 성공/장애복구/테스트 증빙 모음 | 준비중 |
-| 📄 Engineering Records | ADR, Troubleshooting, Postmortem | [Troubleshooting Log](https://github.com/msp-architect-2026/kim-jaehoon/wiki/TroubleshootingLog) |
+| 📄 Engineering Records | ADR, Decision Log, Postmortem | 준비중 |
 
 ---
 
@@ -115,6 +115,9 @@
 - **ADR Index** — *준비중*
 - **Decision Log** — *준비중*
 - **Postmortems** — *준비중*
+
+> **Note:** `준비중` 표시는 **위키 문서 페이지 작성 상태**를 의미하며, 실제 구축 진행 상태는 아래 **Program Status (Roadmap Dashboard)** 기준으로 관리합니다.
+
 ---
 
 ## 📈 Program Status (Roadmap Dashboard)
@@ -122,13 +125,13 @@
 | Phase | Name | Status | Exit Criteria |
 |---|---|---:|---|
 | Phase 0 | Foundation | ✅ Done | 네트워크/시간 동기화/기본 환경 준비 완료 |
-| Phase 1 | Platform (GitLab/Registry/Runner) | ✅ Done / 🔄 In Progress | Registry push/pull + Runner pipeline 실행 |
+| Phase 1 | Platform (GitLab/Registry/Runner) | ✅ Done | Registry push/pull + Runner pipeline 실행 |
 | Phase 2 | Kubernetes Cluster (kubeadm) | ✅ Done | 3 nodes Ready + kube-system 정상 |
 | Phase 3 | Gateway & Argo CD | ✅ Done | Ingress 외부접속 + Argo UI + repo 연결 |
 | Phase 4 | GitOps Repo Design | ✅ Done | Kustomize overlay 구조 + Argo App 연결 |
 | Phase 5 | CI/CD Integration | 🔄 In Progress | push → CI → gitops update → Argo sync 자동 |
 | Phase 6 | Observability & Alerts | ⏳ Planned | 대시보드 + 알람 3개 + Slack 수신 |
-| Phase 7 | Advanced Validation | ⏳ Planned | 부하테스트 / HPA / 장애복구 검증 |
+| Phase 7 (Optional) | Advanced Validation | ⏳ Planned | 부하테스트 / HPA / 장애복구 검증 |
 
 ---
 
