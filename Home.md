@@ -1,7 +1,7 @@
 # 프로젝트 기획 및 설계 문서
 
-- [화면 구성](UI)
-- [API 명세서](API)
-- [ERD](ERD)
-- [Infra Architecture](Infra-Architecture)
+- [User Interface (UI)](User-Interface)
+- [API Specification](API-Specification)
+- [Data Architecture (ERD)](Data-Architecture)
+- [Infrastructure Architecture](Infrastructure-Architecture)
 - [Application Architecture](Application-Architecture)
