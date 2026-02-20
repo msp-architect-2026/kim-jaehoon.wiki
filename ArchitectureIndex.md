@@ -1,4 +1,4 @@
-# 🏗️ Architecture Index
+# 🏗️ Architecture-Index
 
 > **목적:** 시스템 설계 문서를 한 곳에서 탐색할 수 있는 인덱스 페이지입니다.
 
