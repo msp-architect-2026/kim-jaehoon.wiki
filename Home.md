@@ -78,44 +78,43 @@
 ### Architecture
 - [Infrastructure Architecture](Infrastructure-Architecture)
 - [Application Architecture](Application-Architecture)
-- [Network Architecture](Network-Architecture)
-- [Security Architecture](Security-Architecture)
+- **Network Architecture** — *준비중*
+- **Security Architecture** — *준비중*
 - [Data Architecture (ERD)](Data-Architecture)
 - [API Specification](API-Specification)
 - [UI / User Flows](User-Interface)
 
 ### Build & Deploy
-- [Phase 0 - Environment Foundation](Phase-0-Foundation)
-- [Phase 1 - GitLab / Registry / Runner](Phase-1-Platform)
-- [Phase 2 - Kubernetes Cluster (kubeadm)](Phase-2-Kubernetes-Cluster)
-- [Phase 3 - Ingress + Argo CD](Phase-3-Gateway-ArgoCD)
-- [Phase 4 - GitOps Repo Design (Kustomize)](Phase-4-GitOps-Structure)
-- [Phase 5 - CI/CD Pipeline Integration](Phase-5-CI-CD-Integration)
+- **Phase 0 - Environment Foundation** — *준비중*
+- **Phase 1 - GitLab / Registry / Runner** — *준비중*
+- **Phase 2 - Kubernetes Cluster (kubeadm)** — *준비중*
+- **Phase 3 - Ingress + Argo CD** — *준비중*
+- **Phase 4 - GitOps Repo Design (Kustomize)** — *준비중*
+- **Phase 5 - CI/CD Pipeline Integration** — *준비중*
 
 ### Operations & Reliability
-- [Operations Runbook](Operations-Runbook)
-- [Release Procedure](Release-Procedure)
-- [Rollback Procedure](Rollback-Procedure)
-- [Incident Response](Incident-Response)
-- [Troubleshooting Log](Troubleshooting-Log)
+- [Operations Runbook](OperationsRunbook)
+- **Release Procedure** — *준비중*
+- **Rollback Procedure** — *준비중*
+- **Incident Response** — *준비중*
+- [Troubleshooting Log](TroubleshootingLog)
 
 ### Observability
-- [Monitoring Architecture](Monitoring-Architecture)
-- [Dashboards](Dashboards)
-- [Alerts & Routing (Alertmanager → Slack)](Alerts-Routing)
-- [Logging (Loki / Promtail)](Logging-Architecture)
+- **Monitoring Architecture** — *준비중*
+- **Dashboards** — *준비중*
+- **Alerts & Routing (Alertmanager → Slack)** — *준비중*
+- **Logging (Loki / Promtail)** — *준비중*
 
 ### Validation & Evidence
-- [Deployment Flow Evidence](Deployment-Flow-Evidence)
-- [Load Test & HPA Validation](LoadTest-HPA-Validation)
-- [Recovery / Rollback Evidence](Recovery-Evidence)
-- [Screenshots Index](Screenshots-Index)
+- **Deployment Flow Evidence** — *준비중*
+- **Load Test & HPA Validation** — *준비중*
+- **Recovery / Rollback Evidence** — *준비중*
+- **Screenshots Index** — *준비중*
 
 ### Engineering Records
-- [ADR Index](ADR-Index)
-- [Decision Log](Decision-Log)
-- [Postmortems](Postmortems)
-
+- **ADR Index** — *준비중*
+- **Decision Log** — *준비중*
+- **Postmortems** — *준비중*
 ---
 
 ## 📈 Program Status (Roadmap Dashboard)
@@ -160,7 +159,7 @@ Kubernetes 배포 선언 상태를 관리하며, Argo CD의 감시 대상입니�
 - 토큰/비밀번호/인증서/내부 IP는 **문서에 값 그대로 기록하지 않음**
 - `.env`, kubeconfig, PAT, deploy token은 **Git commit 금지**
 - Registry / GitOps 인증은 Kubernetes Secret 및 GitLab Token 정책으로 관리
-- 상세 정책은 [Security Notes](Security-Notes) 참조
+- 상세 정책 문서: *준비중* (Security Notes 페이지 예정)
 
 ---
 
