@@ -179,5 +179,5 @@ Kubernetes 배포 선언 상태를 관리하며, Argo CD의 감시 대상입니�
 
 - **Owner:** MSP Architect 2026 (DevOps Lab)
 - **Audience:** Infra / DevOps / Platform Engineering learners & reviewers
-- - **Last Updated:** 2026-02-21
+- **Last Updated:** 2026-02-21
 - **Status:** In Progress
