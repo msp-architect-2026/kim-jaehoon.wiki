@@ -2,7 +2,7 @@
 
 ### Overview
 - [Home](Home)
-- [Architecture Index](Architecture-Index)
+- [Architecture Index](ArchitectureIndex)
 - [Build & Deploy Index](Build-Deploy-Index)
 
 ### Architecture
