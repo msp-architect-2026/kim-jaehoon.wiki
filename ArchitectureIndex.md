@@ -12,7 +12,7 @@
 ## Application
 - [Application Architecture](Application-Architecture)
 - [API Specification](API-Specification)
-- [Data Architecture (ERD)](Data-Architecture)
+- [Data Architecture](Data-Architecture)
 - [UI / User Flows](User-Interface)
 
 ## Delivery & GitOps
@@ -22,6 +22,10 @@
 ## Engineering Records
 - [ADR Index](ADR-Index)
 - [Troubleshooting Log](Troubleshooting-Log)
+
+## Operations / Records
+- [Operations Runbook](OperationsRunbook)
+- [Troubleshooting Log](TroubleshootingLog)
 
 ---
 
