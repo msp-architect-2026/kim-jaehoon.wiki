@@ -1,5 +1,5 @@
 # 🏗️ MSP Architect 2026: DevOps Lab 
-(On-Prem GitOps Platform)
+  (On-Prem GitOps Platform)
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm%20v1.28-blue?logo=kubernetes)
