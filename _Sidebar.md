@@ -3,39 +3,39 @@
 ### Overview
 - [Home](Home)
 - [Architecture Index](ArchitectureIndex)
-- [Build & Deploy Index](Build-Deploy-Index)
+- Build & Deploy Index *(준비중)*
 
 ### Architecture
 - [Infrastructure Architecture](Infrastructure-Architecture)
 - [Application Architecture](Application-Architecture)
-- [Network Architecture](Network-Architecture)
-- [Security Architecture](Security-Architecture)
+- Network Architecture *(준비중)*
+- Security Architecture *(준비중)*
 - [API Specification](API-Specification)
 - [Data Architecture](Data-Architecture)
 - [User Interface](User-Interface)
 
 ### Build & Deploy
-- [Phase 0 - Foundation](Phase-0-Foundation)
-- [Phase 1 - Platform](Phase-1-Platform)
-- [Phase 2 - Kubernetes Cluster](Phase-2-Kubernetes-Cluster)
-- [Phase 3 - Gateway & ArgoCD](Phase-3-Gateway-ArgoCD)
-- [Phase 4 - GitOps Structure](Phase-4-GitOps-Structure)
-- [Phase 5 - CI/CD Integration](Phase-5-CI-CD-Integration)
+- Phase 0 - Foundation *(준비중)*
+- Phase 1 - Platform *(준비중)*
+- Phase 2 - Kubernetes Cluster *(준비중)*
+- Phase 3 - Gateway & ArgoCD *(준비중)*
+- Phase 4 - GitOps Structure *(준비중)*
+- Phase 5 - CI/CD Integration *(준비중)*
 
 ### Operations
-- [Operations Runbook](Operations-Runbook)
-- [Release Procedure](Release-Procedure)
-- [Rollback Procedure](Rollback-Procedure)
-- [Incident Response](Incident-Response)
-- [Troubleshooting Log](Troubleshooting-Log)
+- [Operations Runbook](OperationsRunbook)
+- Release Procedure *(준비중)*
+- Rollback Procedure *(준비중)*
+- Incident Response *(준비중)*
+- [Troubleshooting Log](TroubleshootingLog)
 
 ### Observability
-- [Monitoring Architecture](Monitoring-Architecture)
-- [Dashboards](Dashboards)
-- [Alerts Routing](Alerts-Routing)
-- [Logging Architecture](Logging-Architecture)
+- Monitoring Architecture *(준비중)*
+- Dashboards *(준비중)*
+- Alerts Routing *(준비중)*
+- Logging Architecture *(준비중)*
 
 ### Evidence
-- [Evidence Index](Evidence-Index)
-- [Deployment Flow Evidence](Deployment-Flow-Evidence)
-- [LoadTest & HPA Validation](LoadTest-HPA-Validation)
+- Evidence Index *(준비중)*
+- Deployment Flow Evidence *(준비중)*
+- LoadTest & HPA Validation *(준비중)*
