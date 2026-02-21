@@ -27,7 +27,7 @@
 | 영역 | 설명 | 링크 |
 |---|---|---|
 | 🏗️ Architecture | 인프라/앱/네트워크/보안 설계 문서 | [Architecture Index](ArchitectureIndex) |
-| 🚀 Build & Deploy | Phase 0~5 구축 절차 및 배포 흐름 | 준비중 |
+| 🚀 Build & Deploy | Phase 0~5 구축 절차 및 배포 흐름 | [Build & Deploy Index](Build-Deploy-Index) |
 | 🛠️ Operations | 운영 절차, 롤백, 장애 대응 Runbook | [Operations Runbook](OperationsRunbook) |
 | 📊 Observability | 모니터링/로그/알림 설계 및 설정 | 준비중 |
 | ✅ Validation & Evidence | 배포 성공/장애복구/테스트 증빙 모음 | 준비중 |
