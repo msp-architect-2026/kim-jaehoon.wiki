@@ -3,7 +3,7 @@
 ### Overview
 - [Home](Home)
 - [Architecture Index](ArchitectureIndex)
-- Build & Deploy Index *(준비중)*
+- [Build & Deploy Index](Build-Deploy-Index)
 
 ### Architecture
 - [Infrastructure Architecture](Infrastructure-Architecture)
