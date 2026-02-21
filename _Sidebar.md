@@ -15,10 +15,10 @@
 - [UI / User Flows](User-Interface)
 
 ### Build & Deploy
-- Phase 0 - Environment Foundation *(준비중)*
-- Phase 1 - GitLab / Registry / Runner *(준비중)*
-- Phase 2 - Kubernetes Cluster (kubeadm) *(준비중)*
-- Phase 3 - Ingress + Argo CD *(준비중)*
+- [Phase 0 - Environment Foundation](Phase-0-Foundation)
+- [Phase 1 - GitLab / Registry / Runner](Phase-1-Platform)
+- [Phase 2 - Kubernetes Cluster (kubeadm)](Phase-2-Kubernetes-Cluster)
+- [Phase 3 - Ingress + Argo CD](Phase-3-Gateway-ArgoCD)
 - Phase 4 - GitOps Repo Design (Kustomize) *(준비중)*
 - Phase 5 - CI/CD Pipeline Integration *(준비중)*
 
