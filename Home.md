@@ -1,15 +1,15 @@
-# 🏗️ MSP Architect 2026: DevOps Lab Wiki
+# MSP Architect 2026: DevOps Lab Wiki
 
 GitLab CI, Argo CD, Prometheus 기반 온프레미스 GitOps 플랫폼 구축 및 운영 문서입니다.
 
-## 🎯 Core Principles
+## Core Principles
 * **Immutable Delivery:** 이미지 태그는 `commit SHA`만 사용 (`latest` 배제)
 * **CI/CD Separation:** CI(GitLab)는 빌드/푸시, CD(Argo CD)는 배포(Sync)로 권한 완벽 분리
 * **Evidence-Driven:** 모든 파이프라인 흐름 및 장애 해결은 스크린샷과 로그로 증빙
 
 ---
 
-## 🗂️ Documentation Index
+## Documentation Index
 
 ### 1. Architecture
 * [Infrastructure & Network Architecture](링크)
@@ -24,6 +24,6 @@ GitLab CI, Argo CD, Prometheus 기반 온프레미스 GitOps 플랫폼 구축 �
 * [🔥 Troubleshooting Log (장애 진단 및 해결 기록)](링크)
 * [Operations Runbook (장애 대응 및 롤백 절차)](링크)
 
-### 4. Validation Evidence (작동 증빙)
-* [Pipeline Flow: Code Push ➔ Registry ➔ Argo Sync](링크)
-* [Alerting: Alertmanager ➔ Slack 수신 내역](링크)
+### 4. Validation Evidence
+* [✅ Pipeline Flow: Code Push ➔ Registry ➔ Argo Sync](링크)
+* [✅ Alerting: Alertmanager ➔ Slack 수신 내역](링크)
