@@ -30,7 +30,6 @@
 
 ## 📚 Documentation Index
 
-*(💡 면접관 팁: 현재 작성이 완료된, 자신 있게 보여줄 수 있는 문서만 링크를 걸어두세요. 빈 문서는 치우세요.)*
 
 ### 1. Architecture & Design
 * [Infrastructure & Network Architecture](링크)
