@@ -7,7 +7,7 @@
 
 ## Integrated Architecture
 
-![Integrated Architecture][mainarchitecture.png](https://github.com/msp-architect-2026/kim-jaehoon/blob/main/docs/images/mainarchitecture.png)
+![Integrated Architecture](./docs/images/mainarchitecture.png)
 
 ---
 
