@@ -12,10 +12,10 @@
 
 ## 1. Summary
 
-이 프로젝트는 **Platform Server(Mini PC)** 와 **Kubernetes Cluster(kubeadm)** 를 분리하여 운영합니다.
+이 프로젝트는 Platform Server 와 Kubernetes Cluster(kubeadm) 를 분리하여 운영합니다.
 
-- **Platform Server (Mini PC):** GitLab, Container Registry, GitLab Runner, Grafana
-- **Kubernetes Cluster:** Control Plane 1대 + Worker 2대
+- **Platform Server : GitLab, Container Registry, GitLab Runner, Grafana
+- **Kubernetes Cluster: Control Plane 1대 + Worker 2대
 - **배포 방식:** GitLab CI + Argo CD 기반 GitOps
 - **외부 진입:** MetalLB VIP 할당 후 Ingress-NGINX를 통한 라우팅
 - **운영 가시성:** Prometheus / Loki / Grafana (Slack Webhook 알림)
@@ -26,7 +26,7 @@
 
 ## 2. Infrastructure Components
 
-### 2.1 Platform Server (Mini PC)
+### 2.1 Platform Server 
 
 Platform Server는 빌드/배포 파이프라인의 시작점과 운영 가시성 UI/알림 계층을 담당합니다.
 
@@ -129,8 +129,8 @@ kubeadm 기반으로 구성한 로컬 VM 클러스터입니다.
 - 장애 분석 시 모니터링 계층을 독립적으로 확인 가능
 - 리소스 성격이 다른 워크로드(앱 vs 관측성 데이터 수집) 분리
 
-> Grafana는 Worker Node가 아니라 **Platform Server(Mini PC)** 에 배치합니다.  
-> Slack 알림은 Alertmanager가 아니라 **Grafana Alerting(Webhook)** 을 사용합니다.
+> Grafana는 Worker Node가 아니라 **Platform Server** 에 배치합니다.  
+> Slack 알림은 **Grafana Alerting(Webhook)** 을 사용합니다.
 
 ---
 
