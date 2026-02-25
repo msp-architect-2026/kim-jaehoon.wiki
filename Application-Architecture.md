@@ -19,7 +19,7 @@
 > [!TIP]
 > `frontend`를 제외한 모든 내부 백엔드 서비스 간 통신은 **gRPC**로 이루어져 네트워크 오버헤드를 최소화합니다.
 
-[![Online Boutique Microservices Interaction Diagram](./docs/images/online-boutique-architecture.png)](./docs/images/online-boutique-architecture.png)
+[![Online Boutique Microservices Interaction Diagram](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/architecture-diagram.png)](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/architecture-diagram.png)
 *(그림 1: Google Online Boutique 마이크로서비스 호출 흐름도)*
 
 ---
