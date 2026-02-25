@@ -36,9 +36,11 @@
 
 ---
 
-## 3. (Service Interaction Flow)
-> [!NOTE]
-> *서비스 간 호출 관계 및 상세 다이어그램 섹션입니다. (작성 중)*
+## 3. Service Interaction Flow
+서비스 간의 유기적인 호출 관계와 데이터 흐름을 시각화합니다.
+
+
+
 ```mermaid
 graph TD
     User([User]) --> |HTTP| FE[frontend]
