@@ -39,6 +39,30 @@
 ## 3. (Service Interaction Flow)
 > [!NOTE]
 > *서비스 간 호출 관계 및 상세 다이어그램 섹션입니다. (작성 중)*
+```mermaid
+graph TD
+    User([User]) --> |HTTP| FE[frontend]
+    subgraph "Core Business Logic"
+        FE --> CH[checkoutservice]
+        FE --> CA[cartservice]
+        FE --> PC[productcatalog]
+        FE --> CU[currencyservice]
+        FE --> RE[recommendation]
+        FE --> AD[adservice]
+    end
+
+    subgraph "Internal Processing"
+        CH --> CA
+        CH --> SH[shippingservice]
+        CH --> PA[paymentservice]
+        CH --> EM[emailservice]
+        CH --> CU
+        CH --> PC
+        RE --> PC
+        CA --> RD[(Redis)]
+    end
+
+    LG[loadgenerator] -.-> |HTTP| FE
 
 ---
 
