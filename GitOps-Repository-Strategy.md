@@ -30,7 +30,7 @@
 | **목적** | 애플리케이션 비즈니스 로직 및 테스트 코드 관리 | 쿠버네티스 배포용 Manifest 및 Helm Chart 관리 |
 | **관리 대상** | Source Code, `Dockerfile`, `.gitlab-ci.yml` | `deployment.yaml`, `values.yaml`, `Chart.yaml` |
 | **트리거** | 개발자의 `git push` | CI 파이프라인의 `image tag` 업데이트 커밋 |
-| **주체 도구** | 🦊 **GitLab CI** (Build & Test) | 🐙 **Argo CD** (Sync & Apply) |
+| **주체 도구** | ![GitLab](https://img.shields.io/badge/GitLab_CI-330F63?style=flat-square&logo=gitlab&logoColor=white) (Build & Test) | ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white) (Sync & Apply) |
 
 ---
 
