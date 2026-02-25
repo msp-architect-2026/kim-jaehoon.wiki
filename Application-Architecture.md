@@ -1,5 +1,13 @@
 # 📦 Application Architecture
 
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=for-the-badge&logo=grpc&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+
 > [!NOTE]
 > 본 프로젝트는 11개의 다국어 마이크로서비스로 구성된 **Google Online Boutique**를 기반으로 하며, 각 서비스 간 통신은 고성능 **gRPC**를 사용합니다.
 
@@ -11,9 +19,9 @@
 | 항목 | 상세 내용 |
 | :--- | :--- |
 | **서비스 수** | 11개 Microservices (Polyglot) |
-| **통신 프로토콜** | gRPC (Internal), HTTP (External to Frontend) |
-| **데이터 저장소** | Redis (Cart Service 임시 세션 저장소) |
-| **배포 방식** | Helm Chart 기반 GitOps (Argo CD Sync) |
+| **통신 프로토콜** | ![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat-square&logo=grpc&logoColor=white) (Internal), HTTP (External to Frontend) |
+| **데이터 저장소** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) (Cart Service 임시 세션 저장소) |
+| **배포 방식** | ![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white) 기반 GitOps (Argo CD Sync) |
 
 ---
 
@@ -22,17 +30,17 @@
 
 | 서비스 명칭 | 언어 | 주요 역할 |
 | :--- | :---: | :--- |
-| **frontend** | Go | 사용자 HTTP 요청 처리 및 웹 UI 렌더링 (진입점) |
-| **checkoutservice** | Go | 결제, 배송, 이메일 알림 프로세스 오케스트레이션 |
-| **cartservice** | C# | Redis 연동을 통한 장바구니 아이템 저장 및 관리 |
-| **productcatalog** | Go | 제품 카탈로그 목록 제공 및 검색 기능 수행 |
-| **currencyservice** | Node.js | 환율 변환 로직 처리 (최고 QPS 발생 구간) |
-| **paymentservice** | Node.js | 신용카드 결제 정보 검증 및 트랜잭션 처리 (Mock) |
-| **shippingservice** | Go | 장바구니 기반 배송비 견적 및 배송지 처리 (Mock) |
-| **emailservice** | Python | 주문 완료 안내 이메일 발송 처리 (Mock) |
-| **recommendation** | Python | 사용자 장바구니 기반 연관 제품 추천 로직 |
-| **adservice** | Java | 서비스 컨텍스트에 따른 텍스트 광고 제공 |
-| **loadgenerator** | Python | Locust 기반의 사용자 시나리오 부하 생성 및 테스트 |
+| **frontend** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 사용자 HTTP 요청 처리 및 웹 UI 렌더링 (진입점) |
+| **checkoutservice** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 결제, 배송, 이메일 알림 프로세스 오케스트레이션 |
+| **cartservice** | ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white) | Redis 연동을 통한 장바구니 아이템 저장 및 관리 |
+| **productcatalog** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 제품 카탈로그 목록 제공 및 검색 기능 수행 |
+| **currencyservice** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) | 환율 변환 로직 처리 (최고 QPS 발생 구간) |
+| **paymentservice** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) | 신용카드 결제 정보 검증 및 트랜잭션 처리 (Mock) |
+| **shippingservice** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 장바구니 기반 배송비 견적 및 배송지 처리 (Mock) |
+| **emailservice** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | 주문 완료 안내 이메일 발송 처리 (Mock) |
+| **recommendation** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | 사용자 장바구니 기반 연관 제품 추천 로직 |
+| **adservice** | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) | 서비스 컨텍스트에 따른 텍스트 광고 제공 |
+| **loadgenerator** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | Locust 기반의 사용자 시나리오 부하 생성 및 테스트 |
 
 ---
 
