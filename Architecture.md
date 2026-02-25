@@ -7,7 +7,7 @@
 
 ## Integrated Architecture
 
-![Integrated Architecture](./docs/images/integrated-architecture.png)
+![Integrated Architecture](./docs/images/mainarchitecture.png)
 
 ---
 
