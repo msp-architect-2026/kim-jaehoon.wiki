@@ -19,8 +19,6 @@
 - [Infrastructure Architecture](Infrastructure-Architecture)
 - [Application Architecture](Application-Architecture)
 - [GitOps Repository Strategy](GitOps-Repository-Strategy)
-
-> 필요하면 아래 페이지 추가
 - [Ingress & Traffic Flow](Ingress-Traffic-Flow)
 - [Security Notes](Security-Notes)
 
