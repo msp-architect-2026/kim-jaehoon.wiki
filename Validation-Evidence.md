@@ -32,7 +32,7 @@
 
 ## 🔗 Related
 
-- [🚀 Build & Deploy](Build-Deploy)
-- [🛠️ Troubleshooting](Troubleshooting)
-- [🏗️ Architecture](Architecture)
-- [🏠 Home](Home)
+- [🚀 Build & Deploy](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
+- [🛠️ Troubleshooting](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
+- [🏗️ Architecture](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
+- [🏠 Home](https://github.com/msp-architect-2026/kim-jaehoon/wiki)
