@@ -5,8 +5,8 @@
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 
-온프레미스(Mini PC/VM) 기반 GitOps 플랫폼 구축 및 운영 문서입니다.
-**프로젝트 기간:** 2026-02-26 ~ 2026-03-12
+온프레미스(Mini PC/VM) 기반 GitOps 플랫폼 구축 및 운영 문서입니다.**프로젝트 기간:** 2026-02-26 ~ 2026-03-12
+
 ---
 
 ## ✅ Proof of Work (증빙)
