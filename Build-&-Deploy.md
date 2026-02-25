@@ -1,43 +1,35 @@
-# 🚀 Build & Deploy
+# 🚀 Build & Deploy (Implementation Guide)
 
-구축 및 배포 절차(Phase) 문서 허브입니다.  
-실제 작업 순서와 검증 포인트를 단계별로 정리합니다.
-
----
-
-## 📌 Build & Deploy Flow
-
-1. GitLab / Registry / Runner 구성
-2. Kubernetes(kubeadm) 클러스터 구성
-3. Ingress + Argo CD 구성
-4. GitOps Repo 구조 정리 (Kustomize)
-5. CI/CD 연동 (push → build → gitops update → sync)
+> [!TIP]
+> 본 문서는 베어메탈(Bare-metal) 환경에서 시작하여 완전한 GitOps 파이프라인을 갖춘 쿠버네티스 클러스터를 구축하기 위한 **Zero-to-Hero 구축 가이드** 허브입니다.
 
 ---
 
-## 🧭 Phase Docs
+## 🗺️ Build & Deploy Phases
+시스템 구축은 의존성을 고려하여 총 5단계(Phase)로 진행됩니다. 단계별 상세 구축 명령어 및 과정은 해당 링크에서 확인할 수 있습니다.
 
-- [Phase 1 - GitLab CI & Registry](Phase-1-GitLab-Registry)
-- [Phase 2 - Kubernetes Cluster (kubeadm)](Phase-2-Kubernetes-Cluster)
-- [Phase 3 - Argo CD & Ingress](Phase-3-ArgoCD-Ingress)
-- [Phase 4 - GitOps Repo Strategy & Kustomize](Phase-4-GitOps-Kustomize)
-- [Phase 5 - CI/CD Integration](Phase-5-CICD-Integration)
-
----
-
-## ✅ Validation Points (요약)
-
-- [ ] Registry push/pull 동작 확인
-- [ ] kubeadm 클러스터 노드 Ready 확인
-- [ ] Ingress 외부 진입 확인
-- [ ] Argo CD repo 연결 및 Sync 확인
-- [ ] Git push → CI → GitOps update → Argo Sync 흐름 확인
+| Phase | 단계 (상세 가이드 링크) | 핵심 컴포넌트 | 주요 검증 포인트 (Validation) |
+| :---: | :--- | :--- | :--- |
+| **1** | [**Phase 1 - GitLab CI & Registry**](Phase-1---GitLab-CI-&-Registry) | ![GitLab](https://img.shields.io/badge/GitLab-330F63?style=flat-square&logo=gitlab&logoColor=white) ![Docker](https://img.shields.io/badge/Registry-2496ED?style=flat-square&logo=docker&logoColor=white) | Registry Push/Pull 정상 동작 확인 |
+| **2** | [**Phase 2 - K8s Cluster (kubeadm)**](Phase-2---Kubernetes-Cluster-(kubeadm)) | ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) | Control Plane 및 Worker 노드 `Ready` 상태 |
+| **3** | [**Phase 3 - Argo CD & Ingress**](Phase-3---Argo-CD-&-Ingress) | ![Ingress](https://img.shields.io/badge/NGINX-009639?style=flat-square&logo=nginx&logoColor=white) ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white) | Ingress 외부 트래픽 진입 및 대시보드 접속 |
+| **4** | [**Phase 4 - GitOps Repo Strategy**](Phase-4---GitOps-Repo-Strategy-&-Kustomize) | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) | App/Config Repo 분리 및 매니페스트 구조화 |
+| **5** | [**Phase 5 - CI/CD Integration**](Phase-5---CI/CD-Integration) | ![GitLab CI](https://img.shields.io/badge/CI-330F63?style=flat-square&logo=gitlab&logoColor=white) ![ArgoCD CD](https://img.shields.io/badge/CD-EF7B4D?style=flat-square&logo=argo&logoColor=white) | `Git Push ➔ CI ➔ GitOps Update ➔ Argo Sync` |
 
 ---
 
-## 🔗 Related
+## ✅ Master Validation Checklist
+각 Phase 완료 후, 다음 단계로 넘어가기 전 반드시 확인해야 할 상태 점검 리스트입니다. (상세 검증 증빙은 [Validation Evidence](Validation-Evidence) 페이지 참고)
 
-- [🏗️ Architecture](Architecture)
-- [🛠️ Troubleshooting](Troubleshooting)
-- [✅ Validation Evidence](Validation-Evidence)
-- [🏠 Home](Home)
+- [ ] **Phase 1:** 플랫폼 서버에서 컨테이너 레지스트리로 이미지 Push/Pull 성공 여부
+- [ ] **Phase 2:** `kubectl get nodes` 출력 결과 모든 노드의 상태가 `Ready` 인지 확인
+- [ ] **Phase 3:** 브라우저를 통해 Ingress를 통과하여 Argo CD UI에 정상 접속되는지 확인
+- [ ] **Phase 4:** Argo CD가 Config 저장소와 정상적으로 연결(Connection Status: Successful)되었는지 확인
+- [ ] **Phase 5:** 개발자가 코드를 커밋했을 때, 클러스터의 파드가 새로운 이미지 버전으로 자동 롤링 업데이트되는지 확인
+
+---
+
+## 🔗 Related Documents
+* [🗺️ Architecture Hub](Architecture) : 구축 전 전체 설계도 리뷰
+* [🛠️ Troubleshooting](Troubleshooting) : 구축 과정에서 발생한 에러 및 해결 과정 기록
+* [📋 Validation Evidence](Validation-Evidence) : 최종 파이프라인 동작 시연 및 모니터링 증빙 자료
