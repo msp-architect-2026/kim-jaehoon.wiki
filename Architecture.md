@@ -7,7 +7,7 @@
 
 ## 🗺️ Integrated Architecture
 
-[![Integrated Architecture](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/devops-lab-infra/docs/images/mainarchitecture.png)](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/devops-lab-infra/docs/images/mainarchitecture.png)
+[![Integrated Architecture](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/mainarchitecture.png)](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/mainarchitecture.png)
 *그림 1: End-to-End GitOps 파이프라인 통합 구조도*
 
 ---
