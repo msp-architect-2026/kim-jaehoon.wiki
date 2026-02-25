@@ -6,7 +6,7 @@
 ---
 
 ## 1. Application Tech Stack
-애플리케이션 계층의 핵심 기술 사양 및 운영 모델입니다.
+애플리케이션 계층의 핵심 기술 사양 및 운영 모델 요약입니다.
 
 | 항목 | 상세 내용 |
 | :--- | :--- |
@@ -18,7 +18,7 @@
 ---
 
 ## 2. Microservices Directory
-11개 마이크로서비스의 언어별 구현체와 주요 역할 명세입니다.
+11개 마이크로서비스의 구현 언어와 핵심 역할 명세입니다.
 
 | 서비스 명칭 | 언어 | 주요 역할 |
 | :--- | :---: | :--- |
@@ -37,39 +37,20 @@
 ---
 
 ## 3. Service Interaction Flow
-서비스 간의 유기적인 호출 관계와 데이터 흐름을 시각화합니다.
+사용자 요청이 인입되었을 때, 11개의 마이크로서비스가 서로 어떻게 협업하는지 보여주는 전체 상호작용도입니다.
 
+> [!TIP]
+> `frontend`를 제외한 모든 내부 서비스 간 통신은 **gRPC**로 이루어집니다.
 
+[![Online Boutique Microservices Interaction Diagram](./docs/images/online-boutique-architecture.png)](./docs/images/online-boutique-architecture.png)
+*(※ 위 이미지 경로 `[./docs/images/...]` 부분을 실제 이미지가 업로드된 경로로 수정해 주세요.)*
 
-```mermaid
-graph TD
-    User([User]) --> |HTTP| FE[frontend]
-    subgraph "Core Business Logic"
-        FE --> CH[checkoutservice]
-        FE --> CA[cartservice]
-        FE --> PC[productcatalog]
-        FE --> CU[currencyservice]
-        FE --> RE[recommendation]
-        FE --> AD[adservice]
-    end
-
-    subgraph "Internal Processing"
-        CH --> CA
-        CH --> SH[shippingservice]
-        CH --> PA[paymentservice]
-        CH --> EM[emailservice]
-        CH --> CU
-        CH --> PC
-        RE --> PC
-        CA --> RD[(Redis)]
-    end
-
-    LG[loadgenerator] -.-> |HTTP| FE
+*그림 1: Google Online Boutique 마이크로서비스 호출 흐름도*
 
 ---
 
 ## 4. Engineering Design Decisions
-시스템의 가용성과 유지보수성을 극대화하기 위한 설계 원칙입니다.
+시스템의 가용성과 보안성을 극대화하기 위한 핵심 설계 원칙입니다.
 
 ### 🌐 트래픽 경로 보안 및 최적화
 * **Unified Entry Point:** 모든 외부 트래픽은 `Ingress-NGINX`를 거쳐 `frontend` 서비스로만 인입되도록 제한하여 보안 접점을 일원화합니다.
@@ -81,7 +62,7 @@ graph TD
 
 ### 📊 애플리케이션 관측성 (Observability)
 * **Metrics & Logs:** 각 서비스의 상태 메트릭은 Prometheus가, 런타임 로그는 Loki가 실시간으로 수집합니다.
-* **Centralized Dashboard:** 플랫폼 서버에 배치된 Grafana를 통해 11개 서비스의 가용성을 통합 모니터링합니다.
+* **Centralized Dashboard:** 플랫폼 서버에 배치된 Grafana를 통해 11개 서비스의 트래픽과 에러율을 통합 모니터링합니다.
 
 ---
 
