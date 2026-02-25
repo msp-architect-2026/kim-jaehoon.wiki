@@ -13,47 +13,45 @@
 
 ---
 
-## 1. Application Tech Stack
+## 1. Application Architecture & Flow
+사용자 트래픽이 인입되었을 때, 11개의 마이크로서비스가 서로 어떻게 협업하는지 보여주는 전체 상호작용도입니다. 
+
+> [!TIP]
+> `frontend`를 제외한 모든 내부 백엔드 서비스 간 통신은 **gRPC**로 이루어져 네트워크 오버헤드를 최소화합니다.
+
+[![Online Boutique Microservices Interaction Diagram](./docs/images/online-boutique-architecture.png)](./docs/images/online-boutique-architecture.png)
+*(그림 1: Google Online Boutique 마이크로서비스 호출 흐름도)*
+
+---
+
+## 2. Application Tech Stack
 애플리케이션 계층의 핵심 기술 사양 및 운영 모델 요약입니다.
 
 | 항목 | 상세 내용 |
 | :--- | :--- |
-| **서비스 수** | 11개 Microservices (Polyglot) |
-| **통신 프로토콜** | ![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat-square&logo=grpc&logoColor=white) (Internal), HTTP (External to Frontend) |
-| **데이터 저장소** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) (Cart Service 임시 세션 저장소) |
-| **배포 방식** | ![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white) 기반 GitOps (Argo CD Sync) |
+| **서비스 수** | 11개 Microservices (Polyglot 구조) |
+| **통신 프로토콜** | ![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=for-the-badge&logo=grpc&logoColor=white) (Internal), HTTP (External to Frontend) |
+| **데이터 저장소** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white) (Cart Service 임시 세션 저장소) |
+| **배포 방식** | ![Helm](https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white) 기반 GitOps 배포 (Argo CD Sync) |
 
 ---
 
-## 2. Microservices Directory
+## 3. Microservices Directory
 11개 마이크로서비스의 구현 언어와 핵심 역할 명세입니다.
 
-| 서비스 명칭 | 언어 | 주요 역할 |
-| :--- | :---: | :--- |
-| **frontend** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 사용자 HTTP 요청 처리 및 웹 UI 렌더링 (진입점) |
-| **checkoutservice** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 결제, 배송, 이메일 알림 프로세스 오케스트레이션 |
-| **cartservice** | ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white) | Redis 연동을 통한 장바구니 아이템 저장 및 관리 |
-| **productcatalog** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 제품 카탈로그 목록 제공 및 검색 기능 수행 |
-| **currencyservice** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) | 환율 변환 로직 처리 (최고 QPS 발생 구간) |
-| **paymentservice** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) | 신용카드 결제 정보 검증 및 트랜잭션 처리 (Mock) |
-| **shippingservice** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) | 장바구니 기반 배송비 견적 및 배송지 처리 (Mock) |
-| **emailservice** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | 주문 완료 안내 이메일 발송 처리 (Mock) |
-| **recommendation** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | 사용자 장바구니 기반 연관 제품 추천 로직 |
-| **adservice** | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) | 서비스 컨텍스트에 따른 텍스트 광고 제공 |
-| **loadgenerator** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | Locust 기반의 사용자 시나리오 부하 생성 및 테스트 |
-
----
-
-## 3. Service Interaction Flow
-사용자 요청이 인입되었을 때, 11개의 마이크로서비스가 서로 어떻게 협업하는지 보여주는 전체 상호작용도입니다.
-
-> [!TIP]
-> `frontend`를 제외한 모든 내부 서비스 간 통신은 **gRPC**로 이루어집니다.
-
-[![Online Boutique Microservices Interaction Diagram](./docs/images/online-boutique-architecture.png)](./docs/images/online-boutique-architecture.png)
-*(※ 위 이미지 경로 `[./docs/images/...]` 부분을 실제 이미지가 업로드된 경로로 수정해 주세요.)*
-
-*그림 1: Google Online Boutique 마이크로서비스 호출 흐름도*
+| 서비스 명칭 | 개발 언어 | 주요 역할 |
+| :--- | :--- | :--- |
+| **frontend** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white) | 사용자 HTTP 요청 처리 및 웹 UI 렌더링 (진입점) |
+| **checkoutservice** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white) | 결제, 배송, 이메일 알림 프로세스 오케스트레이션 |
+| **cartservice** | ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white) | Redis 연동을 통한 장바구니 아이템 저장 및 관리 |
+| **productcatalog** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white) | 제품 카탈로그 목록 제공 및 검색 기능 수행 |
+| **currencyservice** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) | 환율 변환 로직 처리 (최고 QPS 발생 구간) |
+| **paymentservice** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) | 신용카드 결제 정보 검증 및 트랜잭션 처리 (Mock) |
+| **shippingservice** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white) | 장바구니 기반 배송비 견적 및 배송지 처리 (Mock) |
+| **emailservice** | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) | 주문 완료 안내 이메일 발송 처리 (Mock) |
+| **recommendation** | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) | 사용자 장바구니 기반 연관 제품 추천 로직 |
+| **adservice** | ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) | 서비스 컨텍스트에 따른 텍스트 광고 제공 |
+| **loadgenerator** | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) | Locust 기반의 사용자 시나리오 부하 생성 및 테스트 |
 
 ---
 
@@ -91,6 +89,6 @@
 ---
 
 ## 🔗 Related Documents
-* [🖥️ Infrastructure Architecture](Infrastructure-Architecture) : 노드 사양 및 배치 전략
-* [🌐 Ingress & Traffic Flow](Ingress-Traffic-Flow) : 상세 네트워크 라우팅 정책
-* [🔄 GitOps Strategy](GitOps-Repository-Strategy) : 배포 파이프라인 및 브랜치 전략
+* [🖥️ Infrastructure Architecture](Infrastructure-Architecture)
+* [🌐 Ingress & Traffic Flow](Ingress-Traffic-Flow)
+* [🔄 GitOps Strategy](GitOps-Repository-Strategy)
