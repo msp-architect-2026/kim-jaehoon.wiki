@@ -28,11 +28,3 @@
 - [ ] Alertmanager firing / resolved → Slack 수신 증빙
 - [ ] 관련 트러블슈팅 링크 연결 완료
 
----
-
-## 🔗 Related
-
-- [🚀 Build & Deploy](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
-- [🛠️ Troubleshooting](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
-- [🏗️ Architecture](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
-- [🏠 Home](https://github.com/msp-architect-2026/kim-jaehoon/wiki)
