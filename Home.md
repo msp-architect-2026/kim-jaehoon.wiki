@@ -17,7 +17,7 @@ GitLab CI, Argo CD, Prometheus 기반 온프레미스 GitOps 플랫폼 구축 �
 
 ## 🧭 Start Here
 
-- [🏗️ Architecture](ArchitectureIndex)
-- [🚀 Build & Deploy](Build-Deploy-Index)
-- [🛠️ Troubleshooting](TroubleshootingLog)
-- [✅ Validation Evidence](Validation-Evidence-Index)
+- [🏗️ Architecture](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
+- [🚀 Build & Deploy](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-Deploy-Index)
+- [🛠️ Troubleshooting](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
+- [✅ Validation Evidence](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Validation-Evidence)
