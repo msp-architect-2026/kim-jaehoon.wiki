@@ -14,7 +14,7 @@
 
 ---
 
-## 🧩 Troubleshooting Template (복붙용)
+## 🧩 Troubleshooting 작성 템플릿
 
 ## [TS-XXXX] 이슈 제목
 
@@ -25,8 +25,7 @@
 - (설정 누락 / 권한 문제 / URL 불일치 / 포트 문제 등)
 
 ### 3. 해결
-- 실행 명령어 / 수정 내용
-- 적용 후 변경점
+- 실행 명령어 / 설정 변경 내용
 
 ### 4. 검증
 - 확인 명령어
@@ -34,12 +33,4 @@
 
 ### 5. Evidence
 - [관련 증빙 링크](링크)
-- 스크린샷 / 로그 캡처 첨부
-
----
-
-## 🔗 Related
-
-- [🚀 Build & Deploy](Build-Deploy)
-- [✅ Validation Evidence](Validation-Evidence)
-- [🏠 Home](Home)
+- 스크린샷 / 로그 캡처
