@@ -5,7 +5,7 @@
 ![NGINX](https://img.shields.io/badge/NGINX_Ingress-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
 > [!IMPORTANT]
-> 본 플랫폼은 클라우드 프로바이더의 로드밸런서가 없는 온프레미스(Bare-metal) 환경의 한계를 극복하기 위해 **MetalLB(L4)**와 **Ingress-NGINX(L7)**를 조합하여, 외부 트래픽을 안전하고 효율적으로 내부 서비스로 라우팅합니다.
+> 본 플랫폼은 클라우드 프로바이더의 로드밸런서가 없는 온프레미스(Bare-metal) 환경의 한계를 극복하기 위해 MetalLB(L4)와 Ingress-NGINX(L7)를 조합하여, 외부 트래픽을 안전하고 효율적으로 내부 서비스로 라우팅합니다.
 
 ---
 
