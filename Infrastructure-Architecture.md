@@ -17,10 +17,10 @@
 
 | 구분 | 노드 명칭 | OS / Runtime | 주요 역할 | 핵심 컴포넌트 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Platform** | `Platform Server` | Ubuntu 22.04 | CI/CD Hub & Monitoring UI | ![GitLab](https://img.shields.io/badge/GitLab-330F63?style=for-the-badge&logo=gitlab&logoColor=white)<br>![Grafana](https://img.shields.io/badge/Grafana-F46D22?style=for-the-badge&logo=grafana&logoColor=white) |
-| **K8s CP** | `Control Plane` | K8s (kubeadm) | Cluster Control & GitOps | ![K8s_API](https://img.shields.io/badge/K8s_API-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)<br>![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white) |
-| **K8s W1** | `Worker Node 1` | K8s (kubeadm) | Traffic Entry & Services | ![Ingress](https://img.shields.io/badge/Ingress_NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white)<br>![Microservices](https://img.shields.io/badge/Microservices-2496ED?style=for-the-badge&logo=docker&logoColor=white) |
-| **K8s W2** | `Worker Node 2` | K8s (kubeadm) | Observability Data Plane | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)<br>![Loki](https://img.shields.io/badge/Loki-F46D22?style=for-the-badge&logo=grafana&logoColor=white) |
+| **Platform** | `Platform Server` | Rocky Linux 9 | CI/CD Hub & Monitoring UI | ![GitLab](https://img.shields.io/badge/GitLab-330F63?style=for-the-badge&logo=gitlab&logoColor=white)<br>![Grafana](https://img.shields.io/badge/Grafana-F46D22?style=for-the-badge&logo=grafana&logoColor=white) |
+| **K8s CP** | `Control Plane` | Ubuntu 22.04 / K8s (kubeadm) | Cluster Control & GitOps | ![K8s_API](https://img.shields.io/badge/K8s_API-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)<br>![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white) |
+| **K8s W1** | `Worker Node 1` | Ubuntu 22.04 / K8s (kubeadm) | Traffic Entry & Services | ![Ingress](https://img.shields.io/badge/Ingress_NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white)<br>![Microservices](https://img.shields.io/badge/Microservices-2496ED?style=for-the-badge&logo=docker&logoColor=white) |
+| **K8s W2** | `Worker Node 2` | Ubuntu 22.04 / K8s (kubeadm) | Observability Data Plane | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)<br>![Loki](https://img.shields.io/badge/Loki-F46D22?style=for-the-badge&logo=grafana&logoColor=white) |
 
 ---
 
@@ -74,6 +74,12 @@ AlertManager는 단순 알림 전송을 넘어 실무에서 필수적인 알림 
 * **Routing:** 심각도(Critical/Warning)에 따라 서로 다른 채널로 알림을 분기할 수 있습니다.
 
 Grafana Alerting은 메트릭과 로그를 함께 보며 조건을 설정하기에 편리하지만, 위 기능들의 운영 성숙도는 AlertManager가 더 높다고 판단했습니다.
+</details>
+
+<details>
+<summary><b>Q4. 왜 Platform Server와 K8s 노드의 OS를 다르게 선택했나요?</b></summary>
+
+역할에 맞는 OS를 의도적으로 분리했습니다. Platform Server는 GitLab과 같은 장기 운영 서비스를 안정적으로 구동해야 하므로 RHEL 계열의 Rocky Linux 9를 선택했습니다. K8s 노드는 Kubernetes 공식 문서와 대부분의 클라우드 네이티브 도구가 Ubuntu를 기준으로 작성되어 있어 운영 편의성과 호환성을 고려해 Ubuntu 22.04를 선택했습니다.
 </details>
 
 ---
