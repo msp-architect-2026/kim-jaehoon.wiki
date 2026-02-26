@@ -6,7 +6,7 @@
 ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)
 
 > [!IMPORTANT]
-> 본 프로젝트는 애플리케이션 소스 코드와 인프라 배포 명세서를 물리적으로 분리하는 **2-Repo 전략(App Repo & Config Repo)**을 채택하여, CI(지속적 통합)와 CD(지속적 배포)의 책임을 명확히 격리한 GitOps를 구현했습니다.
+> 본 프로젝트는 애플리케이션 소스 코드와 인프라 배포 명세서를 물리적으로 분리하는 2-Repo 전략(App Repo & Config Repo) 을 채택하여, CI(지속적 통합)와 CD(지속적 배포)의 책임을 명확히 격리한 GitOps를 구현했습니다.
 
 ---
 
