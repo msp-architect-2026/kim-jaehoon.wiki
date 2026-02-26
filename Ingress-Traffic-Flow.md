@@ -10,6 +10,7 @@
 ---
 
 ## 1. End-to-End Traffic Routing Flow
+
 외부 사용자의 HTTPS 요청이 내부 마이크로서비스로 전달되는 전체 라우팅 아키텍처입니다.
 
 > [!TIP]
@@ -17,11 +18,13 @@
 > Ingress 컨트롤러에서 외부 HTTPS 통신을 종료(Termination)하고 내부로 HTTP 통신을 전달하며, 백엔드 서비스 간에는 고속의 gRPC 프로토콜을 사용합니다.
 
 [![Traffic Flow Diagram](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/app_flow.png)](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/app_flow.png)
-*(그림 1: User ➔ MetalLB ➔ Ingress ➔ Frontend ➔ Backend 라우팅 흐름)*
+
+> 그림 1: User ➔ MetalLB ➔ Ingress ➔ Frontend ➔ Backend 라우팅 흐름
 
 ---
 
 ## 2. Edge & Network Component 명세
+
 트래픽이 통과하는 각 네트워크 컴포넌트의 역할과 계층(Layer) 정보입니다.
 
 | 통과 순서 | 컴포넌트 | 네트워킹 계층 | 주요 역할 및 특징 |
@@ -34,12 +37,13 @@
 ---
 
 ## 3. Traffic Lifecycle (Step-by-Step)
+
 사용자 요청이 인입되어 응답을 반환하기까지의 상세 과정입니다.
 
 1. **Client Request:** 사용자가 브라우저를 통해 애플리케이션 도메인(HTTPS)으로 접속을 요청합니다.
 2. **L4 Load Balancing (MetalLB):** 지정된 외부 IP 대역(IP Address Pool)을 가진 MetalLB가 트래픽을 수신하여 클러스터 내부의 Ingress 컨트롤러로 포워딩합니다.
 3. **L7 Routing & TLS Termination:** Ingress-NGINX 컨트롤러가 HTTPS 패킷을 복호화(TLS Termination)하고, 설정된 Ingress Rule에 따라 `frontend-svc`로 HTTP 트래픽을 라우팅합니다.
-4. **Internal Service Mesh:** 진입점인 `frontend` 파드는 사용자의 요청을 분석하고, 필요한 데이터(결제, 장바구니, 환율 등)를 가져오기 위해 내부 백엔드 서비스들을 **gRPC**로 호출합니다.
+4. **Internal gRPC Communication:** 진입점인 `frontend` 파드는 사용자의 요청을 분석하고, 필요한 데이터(결제, 장바구니, 환율 등)를 가져오기 위해 내부 백엔드 서비스들을 **gRPC**로 호출합니다.
 5. **Response:** 최종 조합된 데이터를 HTML/UI 형태로 렌더링하여 사용자에게 반환합니다.
 
 ---
@@ -49,7 +53,9 @@
 <details>
 <summary><b>Q1. 클라우드(AWS/GCP) 환경과 비교했을 때 온프레미스에서 라우팅 설계의 가장 큰 차이점은 무엇인가요?</b></summary>
 
-클라우드 환경에서는 클러스터 외부의 관리형 로드밸런서(NLB, ALB 등)가 `LoadBalancer` 타입의 서비스를 자동으로 프로비저닝해 주지만, 순수 온프레미스 환경(kubeadm)에서는 이를 지원하지 않습니다. 따라서 **MetalLB**를 클러스터 내부에 직접 배포하고 L2/BGP 모드로 구성하여 외부 IP(VIP)를 할당받을 수 있도록 설계한 것이 가장 큰 아키텍처적 차이입니다.
+클라우드 환경에서는 클러스터 외부의 관리형 로드밸런서(NLB, ALB 등)가 `LoadBalancer` 타입의 서비스를 자동으로 프로비저닝해 주지만, 순수 온프레미스 환경(kubeadm)에서는 이를 지원하지 않습니다. 따라서 **MetalLB**를 클러스터 내부에 직접 배포하여 외부 IP(VIP)를 할당받을 수 있도록 설계한 것이 가장 큰 아키텍처적 차이입니다.
+
+MetalLB는 L2 모드와 BGP 모드를 지원하는데, 본 환경은 학습/개발 목적의 일반 이더넷 네트워크이므로 별도의 BGP 라우터 없이도 동작하는 **L2 모드**를 선택했습니다. BGP 모드는 엔터프라이즈 네트워크 장비가 갖춰진 환경에서 더 적합합니다.
 </details>
 
 <details>
@@ -63,6 +69,7 @@
 ---
 
 ## 🔗 Related Documents
+
 * [🗺️ Architecture Hub](Architecture)
 * [📦 Application Architecture](Application-Architecture)
 * [🔒 Security Notes](Security-Notes)
