@@ -5,7 +5,7 @@
 ![NGINX](https://img.shields.io/badge/NGINX_Ingress-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
 > [!IMPORTANT]
-> 본 플랫폼은 클라우드 프로바이더의 로드밸런서가 없는 온프레미스(Bare-metal) 환경의 한계를 극복하기 위해 MetalLB(L4)와 Ingress-NGINX(L7)를 조합하여, 외부 트래픽을 안전하고 효율적으로 내부 서비스로 라우팅합니다.
+> 본 플랫폼은 클라우드 프로바이더의 로드밸런서가 없는 온프레미스(Bare-metal) 환경의 한계를 극복하기 위해 **MetalLB(L4)**와 **Ingress-NGINX(L7)**를 조합하여, 외부 트래픽을 안전하고 효율적으로 내부 서비스로 라우팅합니다.
 
 ---
 
@@ -25,14 +25,14 @@
 
 ## 2. Edge & Network Component 명세
 
-트래픽이 통과하는 각 네트워크 컴포넌트의 역할과 계층(Layer) 정보입니다.
+트래픽이 통과하는 각 네트워크 컴포넌트의 역할입니다.
 
-| 통과 순서 | 컴포넌트 | 네트워킹 계층 | 주요 역할 및 특징 |
-| :---: | :--- | :---: | :--- |
-| **1** | ![MetalLB](https://img.shields.io/badge/MetalLB-02569B?style=flat-square&logo=kubernetes&logoColor=white) | **L4** (TCP/UDP) | 온프레미스 환경에서 `LoadBalancer` 타입의 IP(VIP)를 할당하여 클러스터 외부 진입점 제공 |
-| **2** | ![NGINX](https://img.shields.io/badge/NGINX-009639?style=flat-square&logo=nginx&logoColor=white) | **L7** (HTTP/S) | 도메인/경로 기반 라우팅 규칙 적용, TLS 인증서 처리, 외부 트래픽을 단일 진입점으로 통제 |
-| **3** | **Frontend Service** | **L4** | Ingress를 통과한 트래픽을 `frontend` 파드들로 로드밸런싱 (`ClusterIP`) |
-| **4** | **Backend Services** | **L7** (gRPC) | `frontend` 파드에서 분기되어 각 도메인별 마이크로서비스로 향하는 내부 통신 |
+| 통과 순서 | 컴포넌트 | 주요 역할 |
+| :---: | :--- | :--- |
+| **1** | ![MetalLB](https://img.shields.io/badge/MetalLB-02569B?style=flat-square&logo=kubernetes&logoColor=white) | 온프레미스 환경에서 `LoadBalancer` 타입의 외부 IP(VIP)를 할당하여 클러스터 외부 진입점 제공 |
+| **2** | ![NGINX](https://img.shields.io/badge/NGINX-009639?style=flat-square&logo=nginx&logoColor=white) | 도메인/경로 기반 라우팅 규칙 적용, TLS 인증서 처리, 외부 트래픽을 단일 진입점으로 통제 |
+| **3** | **Frontend Service** | Ingress를 통과한 트래픽을 `frontend` 파드로 전달 |
+| **4** | **Backend Services** | `frontend`에서 분기되어 각 마이크로서비스로 향하는 내부 gRPC 통신 |
 
 ---
 
@@ -55,14 +55,14 @@
 
 클라우드 환경에서는 클러스터 외부의 관리형 로드밸런서(NLB, ALB 등)가 `LoadBalancer` 타입의 서비스를 자동으로 프로비저닝해 주지만, 순수 온프레미스 환경(kubeadm)에서는 이를 지원하지 않습니다. 따라서 **MetalLB**를 클러스터 내부에 직접 배포하여 외부 IP(VIP)를 할당받을 수 있도록 설계한 것이 가장 큰 아키텍처적 차이입니다.
 
-MetalLB는 L2 모드와 BGP 모드를 지원하는데, 본 환경은 학습/개발 목적의 일반 이더넷 네트워크이므로 별도의 BGP 라우터 없이도 동작하는 **L2 모드**를 선택했습니다. BGP 모드는 엔터프라이즈 네트워크 장비가 갖춰진 환경에서 더 적합합니다.
+MetalLB는 L2 모드와 BGP 모드를 지원하는데, 본 환경은 일반 이더넷 네트워크이므로 별도의 BGP 라우터 없이도 동작하는 **L2 모드**를 선택했습니다. BGP 모드는 엔터프라이즈 네트워크 장비가 갖춰진 환경에서 더 적합합니다.
 </details>
 
 <details>
 <summary><b>Q2. 모든 마이크로서비스에 LoadBalancer를 붙이지 않고 단일 Ingress를 둔 이유는 무엇인가요?</b></summary>
 
-1. **보안성 확보:** 트래픽이 들어오는 '대문(Entry Point)'을 하나로 통합하여 악의적인 접근 경로를 최소화합니다.
-2. **인프라 비용/IP 절약:** 서비스마다 외부 IP를 할당하는 낭비를 막고, 하나의 IP와 80/443 포트로 여러 도메인 및 경로(Path)를 처리할 수 있습니다.
+1. **보안성 확보:** 트래픽이 들어오는 진입점을 하나로 통합하여 악의적인 접근 경로를 최소화합니다.
+2. **IP 절약:** 서비스마다 외부 IP를 할당하는 낭비를 막고, 하나의 IP와 80/443 포트로 여러 도메인 및 경로(Path)를 처리할 수 있습니다.
 3. **중앙 집중 관리:** TLS 인증서 관리, Rate Limiting 등의 L7 정책을 Ingress 레벨에서 한 번에 통제하기 위함입니다.
 </details>
 
