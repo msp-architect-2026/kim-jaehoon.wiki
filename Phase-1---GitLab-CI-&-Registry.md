@@ -1,63 +1,76 @@
-# 🚀 Phase 1: GitLab CI & Container Registry
+# 🚀 Phase 2: Kubernetes Cluster (kubeadm)
 
-![Rocky Linux](https://img.shields.io/badge/Rocky_Linux-10B981?style=for-the-badge&logo=rocky-linux&logoColor=white)
-![GitLab](https://img.shields.io/badge/GitLab-330F63?style=for-the-badge&logo=gitlab&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu_22.04%2B-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes_v1.29-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Containerd](https://img.shields.io/badge/Containerd-575757?style=for-the-badge&logo=containerd&logoColor=white)
+![Calico](https://img.shields.io/badge/Calico_CNI-000000?style=for-the-badge&logo=kubernetes&logoColor=white)
 
 > [!NOTE]
-> **목표 (Objective):** K8s 클러스터와 물리적으로 분리된 플랫폼 서버(Platform Server)에 소스 코드 저장소(GitLab), 빌드 에이전트(Runner), 그리고 컨테이너 저장소(Registry)를 구축하여 **독립적인 CI 환경**을 완성합니다.
+> **목표 (Objective):** `kubeadm`을 활용하여 1개의 Master Node와 2개의 Worker Node로 구성된 클러스터를 구축하고, CNI로 **Calico**를 연동합니다. 모든 과정은 보안 베이스라인을 준수합니다.
 
 ---
 
-## 1. Prerequisites (사전 준비)
-플랫폼 서버 인프라 환경 구성 및 필수 패키지 설치 상태입니다.
+## 🗺️ Cluster Architecture
 
-* **OS:** Rocky Linux 9 (Platform Server)
-* **Network:** 고정 IP 할당 및 사설 도메인 매핑 (예: `gitlab.lab.local`)
-* **Dependencies:** Docker Engine, Docker Compose
+![Node Roles](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/k8s-node-roles.png)
+*(그림 1: kubeadm 기반의 1-Master, 2-Worker 클러스터 구조)*
 
 ---
 
-## 2. Implementation Steps (구축 절차)
+## 1. Node Provisioning Summary
+클러스터 구성을 위한 노드별 인바운드 보안 및 역할 요약입니다.
 
-### Step 2.1: GitLab Server 설치
-Docker Compose를 활용하여 GitLab 인스턴스를 컨테이너 환경에 배포합니다.
-
-1. `docker-compose.yml` 파일 작성 (GitLab CE 이미지 지정)
-2. 호스트 머신의 볼륨(Volume) 마운트를 통해 데이터 영속성(Persistence) 보장
-3. `docker-compose up -d` 명령어로 백그라운드 실행 및 초기 `root` 패스워드 획득
-
-### Step 2.2: Container Registry 활성화 및 TLS 설정
-GitLab 내장 컨테이너 레지스트리를 활성화하여 자체 도커 이미지 저장소를 구축합니다.
-
-1. `gitlab.rb` 설정 파일 수정 (`registry_external_url`에 도메인 및 포트 지정)
-2. 보안 통신을 위한 Self-Signed TLS 인증서 생성 및 마운트 (또는 Let's Encrypt 연동)
-3. `gitlab-ctl reconfigure` 명령어로 변경된 설정 적용
-
-### Step 2.3: GitLab Runner 등록 및 연동
-실제 파이프라인(Build & Push) 작업을 수행할 워커 노드(Runner)를 연결합니다.
-
-1. 플랫폼 서버에 `gitlab-runner` 바이너리 또는 컨테이너 설치
-2. GitLab 웹 UI의 `Admin Area > CI/CD > Runners`에서 발급받은 **Registration Token** 확인
-3. `gitlab-runner register` 명령어로 토큰 입력 및 `docker` Executor 모드로 등록 완료
+| Hostname | Role | OS | 핵심 인바운드 포트 | 비고 |
+| :--- | :--- | :--- | :--- | :--- |
+| **k8s-master** | Control Plane | Ubuntu 22.04 | `6443`, `2379-2380` | API Server, Calico Operator 배포 |
+| **k8s-worker1** | Worker Node | Ubuntu 22.04 | `10250`, `30000-32767` | Ingress 및 앱 워크로드 전담 |
+| **k8s-worker2** | Worker Node | Ubuntu 22.04 | `10250`, `30000-32767` | 모니터링(Observability) 전담 |
 
 ---
 
-## 3. Validation (검증 포인트)
-구축 완료 후 정상 동작 여부를 확인하는 테스트 절차입니다.
+## 2. Implementation Guide (Step-by-Step)
+모든 명령어는 관리자 권한(`sudo`)으로 실행합니다.
 
-✅ **Check 1: GitLab 웹 접속 및 로그인**
-* 브라우저에서 설정한 도메인으로 접속하여 로그인 및 프로젝트(Project) 정상 생성 확인
+### 🛠️ Step 2.1: 공통 시스템 구성 (All Nodes)
+| 구분 | 실행 내용 및 명령어 | 목적 |
+| :--- | :--- | :--- |
+| **Swap** | `swapoff -a` 실행 및 `/etc/fstab` 내 swap 라인 주석 처리 | Kubelet 리소스 관리 최적화 |
+| **Modules** | `modprobe overlay`, `modprobe br_netfilter` 로드 | 컨테이너 네트워킹 활성화 |
+| **Network** | `sysctl -w net.ipv4.ip_forward=1` 실행 및 설정 영구 저장 | 노드 간 패킷 포워딩 보장 |
+| **Runtime** | `containerd` 설치 후 `SystemdCgroup = true` 설정 적용 | 시스템 안정성 확보 |
+| **K8s PKG** | `kubeadm`, `kubelet`, `kubectl` v1.29 설치 및 버전 고정 | 클러스터 버전 일관성 유지 |
 
-✅ **Check 2: Registry Login 테스트**
-* 터미널에서 아래 명령어를 통해 레지스트리 인증 성공 여부 확인
-* `docker login <registry-domain>:<port>` ➔ **"Login Succeeded"** 출력 확인
+### 👑 Step 2.2: Master Node 초기화 (Master Only)
+| 단계 | 주요 작업 내용 및 핵심 명령어 |
+| :---: | :--- |
+| **1** | **Kubeadm 초기화:** `kubeadm init --pod-network-cidr=10.244.0.0/16` 실행 |
+| **2** | **관리 권한 획득:** `/etc/kubernetes/admin.conf` 파일을 `$HOME/.kube/config`로 복사 |
+| **3** | **Calico 설치:** Tigera Operator 배포 및 사용자 지정 CIDR(`10.244.0.0/16`) 적용 |
+| **4** | **조인 토큰 생성:** `kubeadm token create --print-join-command` 실행하여 워커용 명령어 추출 |
 
-✅ **Check 3: CI/CD Runner 상태 확인**
-* GitLab UI에서 등록된 Runner의 상태 아이콘이 **초록색(Online)**인지 확인
+### 👷 Step 2.3: Worker Node 연결 (Worker Only)
+| 단계 | 주요 작업 내용 및 핵심 명령어 |
+| :---: | :--- |
+| **1** | **클러스터 편입:** 마스터에서 발급된 `kubeadm join <Master-IP>:6443 ...` 명령어 실행 |
+| **2** | **상태 확인:** 마스터 노드에서 `kubectl get nodes` 명령으로 워커의 `Ready` 상태 확인 |
 
 ---
 
-## 🔗 Next Step
-* ⏭️ **진행 단계:** [Phase 2 - Kubernetes Cluster (kubeadm) 구축 가이드](Phase-2---Kubernetes-Cluster-(kubeadm))
-* 🏠 **돌아가기:** [Build & Deploy 허브](Build-&-Deploy)
+## 3. Engineering Design Decisions
+
+* **🤔 Q1. 왜 Docker가 아닌 Containerd를 선택했나요?**
+  * 쿠버네티스 v1.24 이후 표준이 된 CRI(Container Runtime Interface)를 준수하고, 불필요한 레이어를 제거하여 성능과 안정성을 극대화하기 위해서입니다.
+* **🛡️ Q2. 온프레미스 노드 보안은 어떻게 관리했나요?**
+  * 방화벽을 완전히 끄는 대신 API Server, Kubelet 통신에 필요한 필수 포트만 개방하는 화이트리스트 정책을 적용하여 공격 표면을 최소화했습니다.
+
+---
+
+## ✅ 4. Validation (검증 포인트)
+- [ ] **Node Status:** 모든 노드가 `Ready` 상태인지 확인 (`kubectl get nodes`)
+- [ ] **Pods Status:** `kube-system` 내 모든 파드가 `Running` 상태인지 확인 (`kubectl get pods -A`)
+
+---
+
+## 🔗 Related Documents
+* ⏭️ **Next Phase:** [Phase 3 - Argo CD & Ingress 배포 가이드](Phase-3---Argo-CD-&-Ingress)
+* 🏠 **Home:** [Build & Deploy 허브](Build-&-Deploy)
