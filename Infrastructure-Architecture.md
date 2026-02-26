@@ -28,7 +28,7 @@
 
 인프라 간의 제어권과 데이터 수집 흐름을 시각화합니다.
 
-[![Integrated Architecture](./docs/images/image_224e60.png)](./docs/images/image_224e60.png)
+[![Integrated Architecture](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/mainarchitecture.png)](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/mainarchitecture.png)
 
 > 그림 1: Platform Server와 K8s Cluster 간 전체 데이터 흐름도 *(클릭하면 원본 크기로 확인할 수 있습니다)*
 
