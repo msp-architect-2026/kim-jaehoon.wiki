@@ -5,26 +5,26 @@
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 
-온프레미스 베어메탈 환경 기반 GitOps 플랫폼 구축 및 운영 문서입니다.
+온프레미스 베어메탈 환경 기반의 GitOps 플랫폼 구축 및 운영 문서입니다.
 
 `프로젝트 기간: 2025.02.26 ~ 2025.03.12 · 2주 · 1인 프로젝트`
 
 ---
 
-## 🧭 Start Here
+## 🧭 시작 가이드 (Start Here)
 
-- [🏗️ Architecture](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
-- [📊 Technology Decision Records](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
-- [🚀 Build & Deploy](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
-- [🛠️ Troubleshooting](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
-- [✅ Validation Evidence](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Validation-Evidence)
-- [📝 Retrospective](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Retrospective)
+- [🏗️ 아키텍처 설계](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
+- [📊 기술 의사결정 기록 (TDR)](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
+- [🚀 빌드 및 배포 절차](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
+- [🛠️ 트러블슈팅 (장애 해결)](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
+- [✅ 검증 결과 증빙](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Validation-Evidence)
+- [📝 프로젝트 회고](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Retrospective)
 
 ---
 
-## 🎬 Demo & Evidence
+## 🎬 데모 및 증빙 자료 (Demo & Evidence)
 
-- [✅ Pipeline Flow (CI/CD 증빙)](Pipeline-Flow-Evidence)
-- [✅ Alerting (Slack 알림 증빙)](Alerting-Evidence)
-- [✅ Argo CD Sync / Rollback 증빙](ArgoCD-Rollback-Evidence)
-- [✅ Grafana / Loki 증빙](Observability-Evidence)
+- [✅ CI/CD 파이프라인 흐름 증빙](Pipeline-Flow-Evidence)
+- [✅ 장애 탐지 및 실시간 알림 (Slack)](Alerting-Evidence)
+- [✅ Argo CD 동기화 및 롤백 증빙](ArgoCD-Rollback-Evidence)
+- [✅ 통합 모니터링 (Grafana / Loki) 증빙](Observability-Evidence)
