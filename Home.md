@@ -18,7 +18,7 @@
 * [아키텍처 설계](Architecture)
 * [기술 의사결정 기록](Technology-Decision-Records)
 * [빌드 및 배포 절차](Build-&-Deploy)
-* [트러블슈팅 (장애 해결)](Troubleshooting)
+* [트러블슈팅](Troubleshooting)
 * [검증 결과 증빙](Validation-Evidence)
 * [프로젝트 회고](Retrospective)
 
