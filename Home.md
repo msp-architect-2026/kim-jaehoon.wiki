@@ -41,9 +41,6 @@
 
 
 - [✅ Pipeline Flow (CI/CD 증빙)](Pipeline-Flow-Evidence)
-
 - [✅ Alerting (Slack 알림 증빙)](Alerting-Evidence)
-
 - [✅ Argo CD Sync / Rollback 증빙](ArgoCD-Rollback-Evidence)
-
 - [✅ Grafana / Loki 증빙](Observability-Evidence)
