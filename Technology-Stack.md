@@ -1,36 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>기술 비교 분석 및 결정</h1>
-<h2>개요</h2>
-<p>본 문서는 온프레미스 베어메탈 환경에서 GitOps 기반 마이크로서비스 플랫폼 구축 시 수행한 핵심 기술 선택 과정을 기록합니다. 클라우드 환경과 달리 온프레미스는 LoadBalancer, DNS, Registry 등의 매니지드 서비스가 없어 모든 레이어를 직접 설계해야 했으며, 이에 따라 <strong>설치 복잡도, 리소스 제약, 장기 운영 안정성</strong>을 중심으로 기술을 평가하고 선택했습니다.</p>
-<hr>
-<h2>핵심 기술 결정 목록</h2>
-
-번호 | 결정 항목 | 선택 | 핵심 이유
--- | -- | -- | --
-1 | GitOps CD 도구 | ArgoCD | Web UI 기반 시각적 운영, Sync/Diff/Rollback 직관적 확인
-2 | 통합 플랫폼 | GitLab (Self-hosted) | 코드·CI/CD·Registry 단일 플랫폼 온프레미스 통합
-3 | 온프레미스 LoadBalancer | MetalLB (L2 모드) | BGP 라우터 없이 일반 이더넷 환경에서 즉시 사용 가능
-4 | 관측성 에이전트 | Grafana Alloy | Promtail/Agent 통합, OpenTelemetry 기반 리소스 효율화
-5 | 매니페스트 관리 | Kustomize | 템플릿 문법 학습 부담 없는 YAML 오버레이 방식
-6 | CNI 플러그인 | Calico | Network Policy 완전 지원, 온프레미스 안정성 검증
-
-
-<h3>선택 이유</h3>
-<p>Flannel은 설치가 매우 간단하지만 <strong>Network Policy를 지원하지 않아 Pod 간 트래픽 제어가 불가능</strong>합니다. 마이크로서비스 환경에서는 서비스 간 통신을 명시적으로 허용/차단하는 네트워크 보안 격리가 필수이므로, Flannel은 프로덕션 환경에 적합하지 않습니다.</p>
-<p>Cilium은 eBPF 기반으로 성능이 매우 뛰어나지만, <strong>Linux 커널 4.9 이상(권장 5.10+)을 요구</strong>하며, 온프레미스 환경에서 레거시 커널 버전과의 호환성 문제가 발생할 수 있습니다. 또한 상대적으로 최신 기술이라 트러블슈팅 자료가 Calico 대비 적습니다.</p>
-<p>Calico는 <strong>Network Policy 완전 지원, 낮은 설치 복잡도, 온프레미스 환경 안정성</strong>을 모두 충족하며, 엔터프라이즈 환경에서 오랜 기간 검증된 CNI입니다. NetworkPolicy를 통해 서비스별 Ingress/Egress 규칙을 세밀하게 정의할 수 있어, 보안 요구사항을 충족하는 동시에 운영 안정성을 확보할 수 있었습니다.</p>
-&lt;/details&gt;
-<hr>
-<h2>관련 문서</h2>
-<ul>
-<li><a href="https://claude.ai/chat/System-Architecture-Design">시스템 아키텍처 설계</a> - 선택한 기술들의 전체 구성도</li>
-<li><a href="https://claude.ai/chat/Networking-Design">네트워크 설계 (Calico / MetalLB)</a> - CNI 및 LoadBalancer 상세 설계</li>
-<li><a href="https://claude.ai/chat/Observability-Design">통합 모니터링 (Metrics / Logs)</a> - Alloy 기반 관측성 스택</li>
-<li><a href="https://claude.ai/chat/CI-CD-Workflow">배포 파이프라인 (CI/CD)</a> - GitLab CI + ArgoCD 통합 구조</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html># 기술 비교 분석 및 결정
+# 기술 비교 분석 및 결정
 
 ## 개요
 
@@ -199,7 +167,7 @@ Calico는 **Network Policy 완전 지원, 낮은 설치 복잡도, 온프레미�
 
 ## 관련 문서
 
-- [[시스템 아키텍처 설계](https://claude.ai/chat/System-Architecture-Design)](System-Architecture-Design) - 선택한 기술들의 전체 구성도
-- [[네트워크 설계 (Calico / MetalLB)](https://claude.ai/chat/Networking-Design)](Networking-Design) - CNI 및 LoadBalancer 상세 설계
-- [[통합 모니터링 (Metrics / Logs)](https://claude.ai/chat/Observability-Design)](Observability-Design) - Alloy 기반 관측성 스택
-- [[배포 파이프라인 (CI/CD)](https://claude.ai/chat/CI-CD-Workflow)](CI-CD-Workflow) - GitLab CI + ArgoCD 통합 구조
+- [시스템 아키텍처 설계](System-Architecture-Design) - 선택한 기술들의 전체 구성도
+- [네트워크 설계 (Calico / MetalLB)](Networking-Design) - CNI 및 LoadBalancer 상세 설계
+- [통합 모니터링 (Metrics / Logs)](Observability-Design) - Alloy 기반 관측성 스택
+- [배포 파이프라인 (CI/CD)](CI-CD-Workflow) - GitLab CI + ArgoCD 통합 구조
