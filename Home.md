@@ -21,8 +21,6 @@
 
 ## 🧭 Start Here
 
-
-
 - [🏗️ Architecture](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
 - [📊 Technology Decision Records](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
 - [🚀 Build & Deploy](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
@@ -37,8 +35,6 @@
 
 
 ## 🎬 Demo & Evidence
-
-
 
 - [✅ Pipeline Flow (CI/CD 증빙)](Pipeline-Flow-Evidence)
 - [✅ Alerting (Slack 알림 증빙)](Alerting-Evidence)
