@@ -11,7 +11,7 @@
 
 ---
 
-## 🧭 기술 상세 및 설계 
+## 🧭 기술 설계 요약 
 
 - [🏗️ 아키텍처 설계](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
 - [📊 기술 의사결정 기록 (TDR)](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
