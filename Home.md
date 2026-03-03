@@ -24,15 +24,10 @@
 
 
 - [🏗️ Architecture](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
-
 - [📊 Technology Decision Records](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
-
 - [🚀 Build & Deploy](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
-
 - [🛠️ Troubleshooting](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
-
 - [✅ Validation Evidence](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Validation-Evidence)
-
 - [📝 Retrospective](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Retrospective)
 
 
