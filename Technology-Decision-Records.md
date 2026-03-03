@@ -1,217 +1,173 @@
-# 📊 Technology Decision Records
+# 기술 비교 분석 및 결정
 
-> [!NOTE]
-> 본 문서는 플랫폼 구축 과정에서 주요 기술을 선택할 때 검토한 대안들과 최종 선택 근거를 기록합니다. 각 기술의 장단점을 온프레미스 베어메탈 환경 기준으로 비교하여 스택을 선정했습니다.
+## 개요
 
----
-
-## Index
-
-| # | 결정 항목 | 선택 |
-| :---: | :--- | :--- |
-| 1 | GitOps CD 도구 | Argo CD |
-| 2 | CNI (Container Network Interface) | Calico |
-| 3 | 온프레미스 로드밸런서 | MetalLB |
-| 4 | Ingress Controller | Ingress-NGINX |
-| 5 | 로그 수집 스택 | Loki + Promtail |
-| 6 | Repository 서버 | GitLab (Self-hosted) |
-| 7 | Container Registry | GitLab Registry |
-| 8 | CI 도구 및 Runner | GitLab CI + GitLab Runner |
-| 9 | 컨테이너 런타임 | containerd |
-| 10 | 플랫폼 서버 OS | Rocky Linux 9 |
-| 11 | K8s 노드 OS | Ubuntu 22.04 LTS |
+본 문서는 온프레미스 베어메탈 환경에서 GitOps 기반 마이크로서비스 플랫폼 구축 시 수행한 핵심 기술 선택 과정을 기록합니다. 클라우드 환경과 달리 온프레미스는 LoadBalancer, DNS, Registry 등의 매니지드 서비스가 없어 모든 레이어를 직접 설계해야 했으며, 이에 따라 설치 복잡도, 리소스 제약, 장기 운영 안정성을 중심으로 기술을 평가하고 선택했습니다.
 
 ---
 
-## 1. GitOps CD 도구 — Argo CD
+## 핵심 기술 결정 목록
+
+| 번호 | 결정 항목 | 선택 | 핵심 이유 |
+|:----:|-----------|------|-----------|
+| 1 | GitOps CD 도구 | **ArgoCD** | Web UI 기반 시각적 운영, Sync/Diff/Rollback 직관적 확인 |
+| 2 | 통합 플랫폼 | **GitLab (Self-hosted)** | 코드·CI/CD·Registry 단일 플랫폼 온프레미스 통합 |
+| 3 | 온프레미스 LoadBalancer | **MetalLB (L2 모드)** | BGP 라우터 없이 일반 이더넷 환경에서 즉시 사용 가능 |
+| 4 | 관측성 에이전트 | **Grafana Alloy** | Promtail/Agent 통합, OpenTelemetry 기반 리소스 효율화 |
+| 5 | 매니페스트 관리 | **Kustomize** | 템플릿 문법 학습 부담 없는 YAML 오버레이 방식 |
+| 6 | CNI 플러그인 | **Calico** | Network Policy 완전 지원, 온프레미스 안정성 검증 |
+
+---
+
+## 상세 비교 분석
+
+<details>
+<summary><b>1. GitOps CD 도구 - ArgoCD</b></summary>
+
+### 비교 대상
 
 | 항목 | Argo CD | Flux CD | Jenkins X |
-| :--- | :---: | :---: | :---: |
-| Web UI 대시보드 | 지원 | 미지원 (CLI 중심) | 제한적 |
-| Self-Healing | 지원 | 지원 | 설정 복잡 |
+|------|---------|---------|-----------|
+| Web UI 대시보드 | ✅ 지원 | ❌ 미지원 (CLI 중심) | 제한적 |
+| Self-Healing | ✅ 지원 | ✅ 지원 | 설정 복잡 |
 | 리소스 소비 | 중간 (Redis 포함) | 경량 | 높음 |
 | 학습 난이도 | 낮음 | 중간 | 높음 |
 | GitOps 성숙도 | CNCF Graduated | CNCF Graduated | 낮음 |
 | 온프레미스 적합성 | 높음 | 높음 | 낮음 |
 
-**선택: Argo CD**
+### 선택 이유
 
-Flux CD가 리소스 소비 면에서 유리하지만, Sync 상태·Diff·Rollback을 시각적으로 확인하고 운영하기 위해 Web UI가 필수적이었습니다. Jenkins X는 클라우드 네이티브 환경에 최적화되어 있어 온프레미스 베어메탈 환경에는 적합하지 않았습니다.
+Flux CD는 리소스 효율이 우수하지만 CLI 중심으로 Sync 상태, Diff 확인, Rollback 작업 시 명령어를 직접 입력해야 합니다. 온프레미스 환경에서는 클라우드와 달리 외부 모니터링 도구 연동이 제한적이므로, **배포 상태를 시각적으로 즉시 파악할 수 있는 Web UI가 운영 효율성 측면에서 필수적**이라고 판단했습니다.
 
----
+Jenkins X는 클라우드 네이티브 환경에 최적화되어 있어 온프레미스 베어메탈에서는 설정 복잡도가 높고, GitOps 전용 도구로서의 성숙도가 낮아 제외했습니다.
 
-## 2. CNI (Container Network Interface) — Calico
+ArgoCD는 CNCF Graduated 프로젝트로 안정성이 검증되었으며, Application·Sync·Health 상태를 대시보드에서 직관적으로 확인할 수 있어 GitOps 운영 복잡도를 낮출 수 있었습니다.
 
-| 항목 | Calico | Flannel | Cilium |
-| :--- | :---: | :---: | :---: |
-| Network Policy | 완전 지원 | 미지원 | 완전 지원 |
-| 성능 | 높음 | 중간 | 매우 높음 (eBPF) |
-| 설치 복잡도 | 낮음 | 매우 낮음 | 높음 |
-| 온프레미스 적합성 | 높음 | 높음 | 커널 요구사항 있음 |
-| BGP 라우팅 | 지원 | 미지원 | 지원 |
-| 운영 성숙도 | 매우 높음 | 높음 | 상대적으로 낮음 |
+</details>
 
-**선택: Calico**
+<details>
+<summary><b>2. 통합 플랫폼 - GitLab (Self-hosted)</b></summary>
 
-Flannel은 설치가 단순하지만 Network Policy를 지원하지 않아 보안 격리 설계가 불가능합니다. Cilium은 eBPF 기반의 고성능 CNI이지만 커널 버전 요구사항이 높아 온프레미스 환경에서 호환성 리스크가 있었습니다. Calico는 Network Policy 완전 지원, 온프레미스 안정성, 낮은 설치 복잡도를 모두 충족했습니다.
-
----
-
-## 3. 온프레미스 로드밸런서 — MetalLB
-
-| 항목 | MetalLB | kube-vip | NodePort 직접 사용 |
-| :--- | :---: | :---: | :---: |
-| LoadBalancer 타입 지원 | 지원 | 지원 | 미지원 |
-| 설치 복잡도 | 낮음 | 중간 | 없음 |
-| L2/BGP 모드 | 둘 다 지원 | BGP 중심 | 해당 없음 |
-| 일반 이더넷 환경 | L2 모드로 즉시 사용 | 추가 설정 필요 | 바로 사용 가능 |
-| 포트 제약 | 없음 | 없음 | 30000-32767 제한 |
-| 운영 성숙도 | CNCF Sandbox | 상대적으로 낮음 | Kubernetes 기본 기능 |
-
-**선택: MetalLB (L2 모드)**
-
-NodePort는 30000-32767 포트 범위 제약으로 표준 HTTP/HTTPS 포트(80/443) 사용이 불가능합니다. kube-vip은 Control Plane HA에 주로 사용되며 일반 이더넷 환경에서 추가 설정 부담이 있었습니다. MetalLB는 별도의 BGP 라우터 없이 L2 모드로 즉시 동작하는 가장 현실적인 선택이었습니다.
-
----
-
-## 4. Ingress Controller — Ingress-NGINX
-
-| 항목 | Ingress-NGINX | Traefik | HAProxy Ingress |
-| :--- | :---: | :---: | :---: |
-| Kubernetes 공식 지원 | 공식 프로젝트 | 서드파티 | 서드파티 |
-| 설정 방식 | Annotation + ConfigMap | CRD (IngressRoute) | ConfigMap |
-| TLS 처리 | 지원 | 지원 | 지원 |
-| 학습 난이도 | 낮음 | 중간 | 높음 |
-| 문서 및 커뮤니티 | 매우 풍부 | 풍부 | 상대적으로 적음 |
-| 온프레미스 적합성 | 높음 | 높음 | 높음 |
-
-**선택: Ingress-NGINX**
-
-Traefik은 CRD 기반의 IngressRoute를 사용하여 Kubernetes 표준 Ingress 스펙과 다릅니다. 이는 이식성을 낮추고 학습 부담을 높입니다. HAProxy는 고성능이지만 설정이 복잡하고 커뮤니티 자료가 상대적으로 적습니다. Ingress-NGINX는 Kubernetes 공식 프로젝트로 표준 Ingress 스펙을 따르며, 문서와 트러블슈팅 자료가 가장 풍부했습니다.
-
----
-
-## 5. 로그 수집 스택 — Loki + Promtail
-
-| 항목 | Loki + Promtail | ELK Stack | EFK Stack |
-| :--- | :---: | :---: | :---: |
-| 리소스 소비 | 매우 낮음 | 매우 높음 | 높음 |
-| Grafana 통합 | 네이티브 통합 | 별도 설정 | 별도 설정 |
-| 로그 인덱싱 | 라벨 기반 (제한적) | 전문 검색 | 전문 검색 |
-| 설치 복잡도 | 낮음 | 높음 | 중간 |
-| 온프레미스 적합성 | 높음 | 리소스 부담 큼 | 리소스 부담 있음 |
-| 메트릭·로그 통합 UI | 단일 Grafana | 별도 도구 필요 | 별도 도구 필요 |
-
-**선택: Loki + Promtail**
-
-ELK/EFK는 전문 검색 기능이 뛰어나지만 Elasticsearch의 리소스 소비(최소 2GB+ RAM)가 온프레미스 제한 환경에서 부담이었습니다. Loki는 로그를 인덱싱하지 않고 라벨 기반으로 저장하여 리소스 소비가 훨씬 적으며, 이미 도입한 Grafana와 네이티브로 통합되어 메트릭과 로그를 단일 대시보드에서 확인할 수 있었습니다.
-
----
-
-## 6. Repository 서버 — GitLab (Self-hosted)
+### 비교 대상
 
 | 항목 | GitLab Self-hosted | GitHub | Gitea |
-| :--- | :---: | :---: | :---: |
-| 온프레미스 완전 운영 | 지원 | 미지원 (클라우드 기반) | 지원 |
+|------|-------------------|--------|-------|
+| 온프레미스 완전 운영 | ✅ 지원 | ❌ 클라우드 기반 | ✅ 지원 |
 | 코드 보안 (외부 유출) | 완전 차단 | 외부 서버 저장 | 완전 차단 |
-| CI/CD 통합 | 네이티브 (GitLab CI) | GitHub Actions | 제한적 |
-| Container Registry 내장 | 지원 | GitHub Packages | 미지원 |
+| CI/CD 통합 | ✅ 네이티브 (GitLab CI) | GitHub Actions | 제한적 |
+| Container Registry 내장 | ✅ 지원 | GitHub Packages | ❌ 미지원 |
 | 학습 난이도 | 중간 | 낮음 | 낮음 |
 | 엔터프라이즈 기능 | 풍부 | 풍부 | 제한적 |
 
-**선택: GitLab Self-hosted**
+### 선택 이유
 
-GitHub는 클라우드 기반으로 코드가 외부 서버에 저장되어 온프레미스 보안 정책과 맞지 않습니다. Gitea는 경량 Self-hosted SCM이지만 CI/CD 통합과 Container Registry가 취약하여 별도 도구를 추가해야 합니다. GitLab Self-hosted는 코드·Registry·CI가 단일 플랫폼에서 온프레미스로 완전히 통합 운영 가능한 유일한 선택이었습니다.
+GitHub는 클라우드 기반으로 소스 코드가 외부 서버에 저장되어 온프레미스 보안 요구사항과 맞지 않습니다. Gitea는 경량 Self-hosted SCM이지만 **CI/CD와 Container Registry가 분리되어 있어 별도 도구(Jenkins, Harbor 등)를 추가로 구축하고 통합해야 하는 운영 부담**이 발생합니다.
+
+GitLab Self-hosted는 코드 저장소, GitLab CI, GitLab Registry를 단일 플랫폼에서 제공하며, 모든 컴포넌트가 네이티브로 통합되어 있어 **인증·권한·파이프라인 연동을 별도 설정 없이 즉시 사용**할 수 있었습니다. 특히 `.gitlab-ci.yml` 한 파일로 빌드·테스트·이미지 푸시·배포 트리거까지 GitOps 원칙에 맞춰 코드로 관리할 수 있는 것이 결정적이었습니다.
+
+</details>
+
+<details>
+<summary><b>3. 온프레미스 LoadBalancer - MetalLB (L2 모드)</b></summary>
+
+### 비교 대상
+
+| 항목 | MetalLB | kube-vip | NodePort 직접 사용 |
+|------|---------|----------|-------------------|
+| LoadBalancer 타입 지원 | ✅ 지원 | ✅ 지원 | ❌ 미지원 |
+| 설치 복잡도 | 낮음 | 중간 | 없음 |
+| L2/BGP 모드 | 둘 다 지원 | BGP 중심 | 해당 없음 |
+| 일반 이더넷 환경 | L2 모드 즉시 사용 | 추가 설정 필요 | 바로 사용 가능 |
+| 포트 제약 | 없음 | 없음 | 30000-32767 제한 |
+| 운영 성숙도 | CNCF Sandbox | 상대적으로 낮음 | Kubernetes 기본 기능 |
+
+### 선택 이유
+
+NodePort는 Kubernetes 기본 기능이지만 **30000-32767 포트 범위로 제한**되어 표준 HTTP(80), HTTPS(443) 포트 사용이 불가능합니다. 사용자가 `http://example.com:30080`처럼 비표준 포트를 입력해야 하므로 실무 서비스로 적합하지 않습니다.
+
+kube-vip은 주로 Control Plane HA 구성에 사용되며, 일반 Service LoadBalancer로 활용 시 BGP 라우터 설정이 필요한 경우가 많아 일반 이더넷 환경에서 즉시 사용하기 어렵습니다.
+
+MetalLB는 **L2 모드를 통해 별도 BGP 라우터 없이 ARP 프로토콜만으로 External IP를 할당**할 수 있어, 온프레미스 일반 네트워크 환경에서 가장 빠르고 안정적으로 LoadBalancer를 구현할 수 있었습니다. CNCF Sandbox 프로젝트로 커뮤니티 지원도 활발합니다.
+
+</details>
+
+<details>
+<summary><b>4. 관측성 에이전트 - Grafana Alloy</b></summary>
+
+### 비교 대상
+
+| 항목 | Grafana Alloy | Promtail + Prometheus | Grafana Agent |
+|------|--------------|----------------------|---------------|
+| 메트릭 수집 | ✅ 지원 | Prometheus 별도 | ✅ 지원 |
+| 로그 수집 | ✅ 지원 | Promtail 별도 | ✅ 지원 |
+| 트레이스 수집 | ✅ 지원 | ❌ 미지원 | ✅ 지원 |
+| OpenTelemetry 호환 | ✅ 기반 | 제한적 | 제한적 |
+| 리소스 소비 | 최적화 (단일 에이전트) | 높음 (별도 배포) | 중간 |
+| Grafana Labs 지원 | 공식 권장 | Promtail EOL 예정 | Agent → Alloy 통합 |
+
+### 선택 이유
+
+기존에는 Promtail(로그)과 Prometheus(메트릭)를 각각 배포하여 운영했으나, Grafana Labs가 **Promtail의 EOL(End-of-Life)을 발표**하며 Grafana Alloy로의 통합을 공식 권장했습니다. Alloy는 Promtail, Grafana Agent, OpenTelemetry Collector 기능을 하나의 에이전트로 통합한 것으로, 마이크로서비스 환경에서 **메트릭·로그·트레이스를 단일 에이전트로 수집하여 리소스 효율을 높일 수 있습니다**.
+
+또한 OpenTelemetry를 기반으로 설계되어 향후 관측성 표준과의 호환성이 보장되며, Promtail과 달리 다양한 데이터 소스(AWS CloudWatch, Azure Monitor 등)와의 통합도 가능합니다. 
+
+온프레미스 환경에서 리소스 제약이 있는 상황에서, 별도 에이전트를 여러 개 배포하는 대신 **Alloy 하나로 전체 관측성 스택을 단순화**할 수 있는 것이 핵심 선택 이유였습니다.
+
+</details>
+
+<details>
+<summary><b>5. 매니페스트 관리 - Kustomize</b></summary>
+
+### 비교 대상
+
+| 항목 | Kustomize | Helm | 직접 YAML 관리 |
+|------|-----------|------|---------------|
+| 템플릿 문법 | ❌ 불필요 (순수 YAML) | ✅ Go Template 필수 | ❌ 불필요 |
+| 학습 난이도 | 낮음 | 높음 (values.yaml + Go 문법) | 없음 |
+| 환경별 오버레이 | ✅ Patch 방식 | ✅ values 분리 | 수동 복사 |
+| kubectl 통합 | ✅ 네이티브 (`-k` 옵션) | 별도 CLI 필요 | 기본 지원 |
+| 재사용성 | 중간 (Base/Overlay) | 높음 (Chart 배포) | 낮음 |
+| 디버깅 난이도 | 낮음 (명확한 Diff) | 높음 (Template 렌더링 확인) | 중간 |
+
+### 선택 이유
+
+Helm은 Chart라는 패키징 개념으로 재사용성이 뛰어나지만, **Go Template 문법과 values.yaml 구조를 학습해야 하며**, 템플릿 렌더링 결과를 예측하기 어려워 디버깅 복잡도가 높습니다. 특히 Kubernetes 매니페스트 자체에 익숙하지 않은 상태에서 Helm까지 학습하면 **오히려 두 가지를 동시에 배우는 부담**이 생깁니다.
+
+Kustomize는 **순수 YAML 오버레이 방식**으로 Base 매니페스트를 정의하고, 환경별로 Patch를 적용하는 구조입니다. 별도 템플릿 문법이 없어 YAML 파일 자체가 최종 배포 형태와 동일하며, `kubectl apply -k` 명령으로 kubectl에 네이티브 통합되어 있어 추가 도구 설치가 불필요합니다.
+
+**먼저 Kustomize로 매니페스트 구조를 완전히 이해한 뒤, 향후 복잡한 차트 배포가 필요할 때 Helm으로 전환하는 단계적 학습 전략**을 선택했습니다.
+
+</details>
+
+<details>
+<summary><b>6. CNI 플러그인 - Calico</b></summary>
+
+### 비교 대상
+
+| 항목 | Calico | Flannel | Cilium |
+|------|--------|---------|--------|
+| Network Policy | ✅ 완전 지원 | ❌ 미지원 | ✅ 완전 지원 |
+| 성능 | 높음 | 중간 | 매우 높음 (eBPF) |
+| 설치 복잡도 | 낮음 | 매우 낮음 | 높음 |
+| 온프레미스 적합성 | 높음 | 높음 | 커널 요구사항 있음 |
+| BGP 라우팅 | ✅ 지원 | ❌ 미지원 | ✅ 지원 |
+| 운영 성숙도 | 매우 높음 | 높음 | 상대적으로 낮음 |
+
+### 선택 이유
+
+Flannel은 설치가 매우 간단하지만 **Network Policy를 지원하지 않아 Pod 간 트래픽 제어가 불가능**합니다. 마이크로서비스 환경에서는 서비스 간 통신을 명시적으로 허용/차단하는 네트워크 보안 격리가 필수이므로, Flannel은 프로덕션 환경에 적합하지 않습니다.
+
+Cilium은 eBPF 기반으로 성능이 매우 뛰어나지만, **Linux 커널 4.9 이상(권장 5.10+)을 요구**하며, 온프레미스 환경에서 레거시 커널 버전과의 호환성 문제가 발생할 수 있습니다. 또한 상대적으로 최신 기술이라 트러블슈팅 자료가 Calico 대비 적습니다.
+
+Calico는 **Network Policy 완전 지원, 낮은 설치 복잡도, 온프레미스 환경 안정성**을 모두 충족하며, 엔터프라이즈 환경에서 오랜 기간 검증된 CNI입니다. NetworkPolicy를 통해 서비스별 Ingress/Egress 규칙을 세밀하게 정의할 수 있어, 보안 요구사항을 충족하는 동시에 운영 안정성을 확보할 수 있었습니다.
+
+</details>
 
 ---
 
-## 7. Container Registry — GitLab Registry
+## 관련 문서
 
-| 항목 | GitLab Registry | Docker Hub | Harbor |
-| :--- | :---: | :---: | :---: |
-| 온프레미스 운영 | 지원 (GitLab 내장) | 미지원 (클라우드) | 지원 (별도 설치) |
-| 프라이빗 이미지 보안 | 완전 차단 | 기본값 퍼블릭 | 완전 차단 |
-| GitLab CI 통합 | 네이티브 | 별도 인증 설정 | 별도 인증 설정 |
-| Pull Rate Limit | 없음 | 무료 플랜 제한 있음 | 없음 |
-| 설치/운영 복잡도 | GitLab에 내장 | 없음 (외부 서비스) | 별도 설치 필요 |
-| 접근 제어 | GitLab 권한 연동 | 별도 설정 | 별도 설정 |
-
-**선택: GitLab Registry**
-
-Docker Hub는 기본값이 퍼블릭이라 프라이빗 이미지 보안이 취약하고, 무료 플랜에서 Pull Rate Limit으로 CI 파이프라인이 제한될 수 있습니다. Harbor는 기능이 풍부하지만 별도 설치 및 운영 비용이 추가됩니다. GitLab Registry는 GitLab에 내장되어 있어 추가 설치 없이 GitLab CI 파이프라인과 네이티브로 통합되며, GitLab 계정 권한이 그대로 Registry 접근 제어에 연동됩니다.
-
----
-
-## 8. CI 도구 및 Runner — GitLab CI + GitLab Runner
-
-| 항목 | GitLab CI + Runner | Jenkins | GitHub Actions |
-| :--- | :---: | :---: | :---: |
-| 온프레미스 운영 | 완전 지원 | 완전 지원 | 클라우드 중심 |
-| SCM·Registry 통합 | 네이티브 통합 | 플러그인 필요 | GitHub 전용 |
-| 설정 방식 | YAML 코드 기반 | UI + Groovy 혼재 | YAML 코드 기반 |
-| Runner 구성 복잡도 | 낮음 | 높음 (Agent 설정) | 중간 |
-| GitLab 연동 | 네이티브 | 플러그인 필요 | 미지원 |
-| GitOps 적합성 | 높음 | 중간 | 중간 |
-
-**선택: GitLab CI + GitLab Runner**
-
-GitHub Actions는 클라우드 중심 설계로 완전한 온프레미스 운영에 제약이 있습니다. Jenkins는 풍부한 플러그인 생태계가 있지만 UI 중심의 파이프라인 관리가 GitOps 원칙(코드로 관리)과 맞지 않으며, GitLab 연동에도 별도 플러그인이 필요합니다. GitLab Runner는 GitLab CI와 네이티브로 통합되어 `.gitlab-ci.yml` 한 파일로 빌드·테스트·배포 파이프라인을 코드로 완전히 관리할 수 있었습니다.
-
----
-
-## 9. 컨테이너 런타임 — containerd
-
-| 항목 | containerd | CRI-O | Docker Engine |
-| :--- | :---: | :---: | :---: |
-| Kubernetes CRI 지원 | 네이티브 | 네이티브 | v1.24부터 미지원 |
-| 리소스 소비 | 경량 | 경량 | 상대적으로 높음 |
-| kubeadm 공식 권장 | 권장 | 지원 | 미지원 |
-| OCI 이미지 호환성 | 지원 | 지원 | 지원 |
-| 디버깅 도구 | crictl, nerdctl | crictl | docker CLI |
-| 운영 성숙도 | CNCF Graduated | CNCF Graduated | K8s 외 환경에서 높음 |
-
-**선택: containerd**
-
-Docker Engine은 Kubernetes v1.24부터 dockershim이 제거되어 직접 사용이 불가능합니다. CRI-O는 Kubernetes 전용으로 설계되어 경량이지만 범용 컨테이너 워크로드 지원이 containerd보다 제한적입니다. containerd는 kubeadm 공식 권장 런타임이며 Docker와 동일한 OCI 이미지 포맷을 사용하여 기존 워크플로우와의 호환성이 높았습니다.
-
----
-
-## 10. 플랫폼 서버 OS — Rocky Linux 9
-
-| 항목 | Rocky Linux 9 | CentOS 7 | Debian 12 |
-| :--- | :---: | :---: | :---: |
-| 지원 기간 | 2032년까지 | 2024년 EOL | 2028년까지 |
-| RHEL 완전 호환 | 지원 | 지원 | 미지원 |
-| 엔터프라이즈 표준 | 높음 | 낮음 (EOL) | 중간 |
-| SELinux 기본 설정 | 활성화 | 활성화 | 미활성화 |
-| 장기 운영 안정성 | 높음 | 낮음 (EOL) | 높음 |
-| 패키지 생태계 | dnf / RPM | yum / RPM | apt / DEB |
-
-**선택: Rocky Linux 9**
-
-CentOS 7은 2024년 EOL로 보안 업데이트가 중단되어 장기 운영 서버로 부적합합니다. Debian은 안정적이지만 엔터프라이즈 환경 표준인 RHEL 계열과의 호환성이 없습니다. Rocky Linux 9는 RHEL 완전 호환으로 엔터프라이즈 안정성을 제공하며 2032년까지 장기 지원이 보장됩니다. GitLab처럼 장기 운영이 필요한 플랫폼 서비스에 적합한 선택입니다.
-
----
-
-## 11. K8s 노드 OS — Ubuntu 22.04 LTS
-
-| 항목 | Ubuntu 22.04 LTS | Ubuntu 24.04 LTS | Ubuntu 20.04 LTS |
-| :--- | :---: | :---: | :---: |
-| Standard Support 종료 | 2027년 | 2029년 | 2025년 |
-| ESM(Extended) 지원 종료 | 2032년 | 2034년 | 2030년 |
-| Kubernetes 공식 문서 기준 | 기준 | 최신 (자료 적음) | 구버전 |
-| 클라우드 네이티브 도구 호환성 | 매우 높음 | 높음 (검증 중) | 높음 |
-| 트러블슈팅 커뮤니티 자료 | 매우 풍부 | 상대적으로 적음 | 풍부 |
-| 안정성 (출시 후 경과) | 검증 완료 | 초기 버전 리스크 | 검증 완료 |
-
-**선택: Ubuntu 22.04 LTS**
-
-Ubuntu 20.04는 2025년 Standard Support 종료로 노드 OS로 채택하기에 수명이 짧습니다. Ubuntu 24.04는 최신 LTS이지만 출시 초기 단계로 패키지 호환성 이슈와 예상치 못한 버그가 존재할 수 있습니다. 안정성이 검증된 버전을 선택하는 것은 실무에서도 일반적인 접근입니다. Ubuntu 22.04는 ESM 포함 시 2032년까지 지원이 보장되며, kubeadm 공식 가이드 기준 OS로 트러블슈팅 자료가 가장 풍부하여 문제 발생 시 빠른 해결이 가능합니다.
-
----
-
-## 🔗 Related Documents
-
-* [🗺️ Architecture Hub](Architecture)
-* [🖥️ Infrastructure Architecture](Infrastructure-Architecture)
-* [🌐 Ingress & Traffic Flow](Ingress-Traffic-Flow)
+- [시스템 아키텍처 설계](System-Architecture-Design) - 선택한 기술들의 전체 구성도
+- [네트워크 설계 (Calico / MetalLB)](Networking-Design) - CNI 및 LoadBalancer 상세 설계
+- [통합 모니터링 (Metrics / Logs)](Observability-Design) - Alloy 기반 관측성 스택
+- [배포 파이프라인 (CI/CD)](CI-CD-Workflow) - GitLab CI + ArgoCD 통합 구조
