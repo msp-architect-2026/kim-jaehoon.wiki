@@ -1,4 +1,4 @@
-# MSP Architect 2026: DevOps Lab Wiki
+# MSP Architect 2026: 데브옵스 실습 위키 (DevOps Lab Wiki)
 
 ![GitLab](https://img.shields.io/badge/GitLab_CI-330F63?style=for-the-badge&logo=gitlab&logoColor=white)
 ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)
@@ -11,7 +11,7 @@
 
 ---
 
-## 🧭 시작 가이드 (Start Here)
+## 🧭 기술 상세 및 설계 (Technical Deep-Dive)
 
 - [🏗️ 아키텍처 설계](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
 - [📊 기술 의사결정 기록 (TDR)](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
