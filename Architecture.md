@@ -1,23 +1,24 @@
-# 🏗️ Architecture Hub
+### 🏠 MSP Architect 2026
+* [위키 홈 (Home)](Home)
 
 ---
 
-## 🗺️ Integrated Architecture
-
-[![Integrated Architecture](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/mainarchitecture.png)](https://raw.githubusercontent.com/msp-architect-2026/kim-jaehoon/main/docs/images/mainarchitecture.png)
-
->  End-to-End GitOps 파이프라인 통합 구조도
-
-CI/CD를 담당하는 플랫폼 서버와 실제 워크로드가 실행되는 Kubernetes 클러스터를 의도적으로 분리했습니다. 플랫폼 장애가 런타임에 영향을 주지 않으며, Observability 워크로드는 애플리케이션 워크로드와 격리된 별도 노드에서 동작합니다.
+### 🎬 실무 역량 증빙
+* [✅ CI/CD 파이프라인](Pipeline-Flow-Evidence)
+* [✅ 장애 탐지 및 알림](Alerting-Evidence)
+* [✅ Argo CD 동기화/롤백](ArgoCD-Rollback-Evidence)
+* [✅ 통합 모니터링](Observability-Evidence)
 
 ---
 
-## 📂 Architecture Docs
+### 🧭 기술 상세 및 설계
+* [🏗️ 아키텍처 설계](Architecture)
+* [📊 기술 의사결정 (TDR)](Technology-Decision-Records)
+* [🚀 빌드 및 배포 절차](Build-&-Deploy)
+* [🔒 보안 정책 및 설계](Security-Notes-&-Policies)
+* [🛠️ 장애 해결 (Troubleshooting)](Troubleshooting)
+* [📝 프로젝트 회고](Retrospective)
 
-| 도메인 | 상세 설계 문서 | 핵심 스택 / 키워드 |
-| :--- | :--- | :--- |
-| 🖥️ **Infra** | [Infrastructure Architecture](Infrastructure-Architecture) | On-Prem Bare-Metal, Ubuntu 22.04, kubeadm |
-| 📦 **App** | [Application Architecture](Application-Architecture) | Microservices, Helm Chart, gRPC |
-| 🔄 **GitOps** | [GitOps Repository Strategy](GitOps-Repository-Strategy) | Repo Split(App/Config), Branch Strategy |
-| 🌐 **Network** | [Ingress & Traffic Flow](Ingress-Traffic-Flow) | MetalLB, Nginx Ingress, Cert-manager |
-| 🔒 **Security** | [Security Notes](Security-Notes) | RBAC, Network Policy, Sealed Secrets |
+---
+**내 로컬에 위키 복사하기**
+`https://github.com/msp-architect-2026/...`
