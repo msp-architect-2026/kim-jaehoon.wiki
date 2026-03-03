@@ -1,10 +1,5 @@
 # MSP Architect 2026: 데브옵스 실습 위키 (DevOps Lab Wiki)
 
-![GitLab](https://img.shields.io/badge/GitLab_CI-330F63?style=for-the-badge&logo=gitlab&logoColor=white)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-
 온프레미스 베어메탈 환경 기반의 GitOps 플랫폼 구축 및 운영 문서입니다.
 
 `프로젝트 기간: 2025.02.26 ~ 2025.03.12 · 2주 · 1인 프로젝트`
