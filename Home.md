@@ -1,30 +1,53 @@
-# MSP Architect 2026: 데브옵스 실습 위키 (DevOps Lab Wiki)
-
-![GitLab](https://img.shields.io/badge/GitLab_CI-330F63?style=for-the-badge&logo=gitlab&logoColor=white)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-
-온프레미스 베어메탈 환경 기반의 GitOps 플랫폼 구축 및 운영 문서입니다.
-
-`프로젝트 기간: 2025.02.26 ~ 2025.03.12 · 2주 · 1인 프로젝트`
+### 프로젝트 개요
+* [프로젝트 소개](Project-Overview)
+* [기술 스택 및 도구](Technology-Stack)
+* [인프라 구축 가이드](Infrastructure-Setup-Guide)
 
 ---
 
-## 🧭 기술 설계 요약 
-
-- [🏗️ 아키텍처 설계](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Architecture)
-- [📊 기술 의사결정 기록 (TDR)](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Technology-Decision-Records)
-- [🚀 빌드 및 배포 절차](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Build-&-Deploy)
-- [🛠️ 트러블슈팅 (장애 해결)](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Troubleshooting)
-- [✅ 검증 결과 증빙](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Validation-Evidence)
-- [📝 프로젝트 회고](https://github.com/msp-architect-2026/kim-jaehoon/wiki/Retrospective)
+### 엔지니어링 전략
+* [프로젝트 비전 및 목표](Project-Vision-and-Goals)
+* [기술 로드맵](Technical-Roadmap)
+* [인프라 백로그](Infrastructure-Backlog)
+* [마일스톤 계획](Milestone-Planning)
+* [스프린트 계획](Sprint-Planning)
 
 ---
 
-## 🎬 데모 및 증빙 자료 (Demo & Evidence)
+### 설계 및 기획
+* [문제 정의 및 분석](Problem-Definition)
+* [솔루션 비교 분석](Comparative-Analysis)
+* [시스템 아키텍처 설계](System-Architecture-Design)
+* [사용자 페르소나 및 시나리오](User-Persona-and-Scenarios)
+* [서비스 흐름 및 정보 구조](Service-Flow-and-IA)
+* [사용자 여정 지도](User-Journey-Mapping)
+* [인터페이스 설계](Interface-Design)
+* [상세 기능 명세서](Functional-Specifications)
 
-- [✅ CI/CD 파이프라인 흐름 증빙](Pipeline-Flow-Evidence)
-- [✅ 장애 탐지 및 실시간 알림 (Slack)](Alerting-Evidence)
-- [✅ Argo CD 동기화 및 롤백 증빙](ArgoCD-Rollback-Evidence)
-- [✅ 통합 모니터링 (Grafana / Loki) 증빙](Observability-Evidence)
+---
+
+### 기술 상세 분석 (Deep-Dive)
+* [핵심 인프라 설계](Core-Infrastructure)
+* [보안 정책 수립](Security-Policies)
+* [GitOps 및 CI/CD 워크플로우](CI-CD-Workflow)
+* [컨테이너 레지스트리 아키텍처](Container-Registry-Architecture)
+* [Kustomize 운영 전략](Kustomize-Strategy)
+* [관측성 설계](Observability-Design)
+* [API 명세 및 스키마 설계](API-Specifications)
+* [데이터 모델링](Entity-Relationship-Diagram)
+* [장애 해결 및 트러블슈팅 기록](Troubleshooting-Archive)
+
+---
+
+### 기술 지식 베이스 (Wiki)
+* [백엔드 엔지니어링](Backend-Engineering)
+* [프론트엔드 엔지니어링](Frontend-Engineering)
+* [클라우드 및 데브옵스](Cloud-and-DevOps)
+* [AI 및 데이터 엔지니어링](AI-and-Data-Engineering)
+
+---
+
+### 운영 및 피드백
+* [정기 회의록](Meeting-Minutes)
+* [기술 동료 검토](Technical-Peer-Review)
+* [프로젝트 회고](Project-Retrospective)
