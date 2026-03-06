@@ -1,45 +1,32 @@
-### 📋 프로젝트 개요
-* [프로젝트 소개](Project-Overview)
-* [기술 스택 및 도구](Technology-Stack)
-* [인프라 구축 가이드](Infrastructure-Setup-Guide)
+# MSP Architect 2026: 데브옵스 실습 위키
+
+![GitLab](https://img.shields.io/badge/GitLab_CI-330F63?style=for-the-badge&logo=gitlab&logoColor=white)
+![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+
+온프레미스 베어메탈 환경 기반의 깃옵스(GitOps) 플랫폼 구축 및 운영 문서입니다.
+
+`프로젝트 기간: 2026.02.26 ~ 2026.03.12 · 2주 · 1인 프로젝트`
+
+> **안내**: 본 화면은 전체 프로젝트의 요약본입니다. 각 레이어별 구체적인 기술 설명과 상세 설계안은 우측 사이드바를 참고해 주시기 바랍니다.
 
 ---
 
-### 📐 설계 및 분석
-* [문제 정의 및 환경 분석](Problem-Definition)
-* [기술 비교 분석 및 결정 (TDR)](Technology-Decision-Records)
-* [시스템 아키텍처 설계](System-Architecture-Design)
+## 🏗️ 핵심 설계 요약
+
+* [아키텍처 설계](Architecture)
+* [기술 의사결정 기록](Technology-Decision-Records)
+* [빌드 및 배포 절차](Build-&-Deploy)
+* [트러블슈팅](Troubleshooting)
+* [검증 결과 증빙](Validation-Evidence)
+* [프로젝트 회고](Retrospective)
 
 ---
 
-### ⚙️ 기술 상세 분석 (Deep-Dive)
+## 🎬 데모 및 증빙 자료
 
-**1. 기반 인프라 레이어**
-* [OS 및 런타임 설정](Core-Infrastructure)
-* [네트워크 (Calico / MetalLB)](Networking-Design)
-* [트래픽 제어 (Ingress-NGINX)](Traffic-Control)
-
-**2. 깃옵스 및 보안 레이어**
-* [보안 정책 (RBAC / NetPol)](Security-Policies)
-* [배포 파이프라인 (CI/CD)](CI-CD-Workflow)
-* [매니페스트 관리 (Kustomize)](Kustomize-Strategy)
-* [저장소 및 컨테이너 레지스트리](Registry-Architecture)
-
-**3. 운영 및 관측성 레이어**
-* [통합 모니터링 (Metrics / Logs)](Observability-Design)
-* [장애 해결 및 트러블슈팅](Troubleshooting-Archive)
-
-**4. 시나리오**
-* [성능 테스트](Performance-Test)
-* [결과 및 분석](Test-Results-Analysis)
-* [테스트 과정 스크린샷](Test-Process-Screenshots)
-
----
-
-### 📚 기술 지식 베이스
-* [온프레미스 쿠버네티스 실무](On-Premises-Kubernetes)
-
----
-
-### 📝 운영 및 회고
-* [프로젝트 회고](Project-Retrospective)
+* [✅ 파이프라인 흐름 (CI/CD 증빙)](Pipeline-Flow-Evidence)
+* [✅ 장애 탐지 및 실시간 알림 (Slack)](Alerting-Evidence)
+* [✅ 아르고 CD 동기화 및 롤백 증빙](ArgoCD-Rollback-Evidence)
+* [✅ 통합 모니터링 (그라파나 / 로키) 증빙](Observability-Evidence)
