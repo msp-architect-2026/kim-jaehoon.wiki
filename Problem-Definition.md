@@ -101,7 +101,7 @@
 <details>
 <summary><b>레지스트리 접근 제약</b></summary>
 
-* 외부 퍼블릭 레지스트리(GCR 등)에 대한 접근을 최소화하고, 모든 이미지는 Self-hosted GitLab Registry에서 pull하도록 Kustomize overlay에 이미지 경로를 재정의합니다.
+* 외부 퍼블릭 레지스트리(GCR 등)에 대한 접근을 최소화하고, 모든 이미지는 Self-hosted GitLab Registry에서 pull하도록  values.yaml 에 이미지 경로를 재정의합니다.
 
 </details>
 
