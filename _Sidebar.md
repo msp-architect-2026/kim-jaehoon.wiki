@@ -18,7 +18,7 @@
 **2. 깃옵스 및 보안 레이어**
 * [보안 정책 (RBAC / NetPol)](Security-Policies)
 * [배포 파이프라인 (CI/CD)](CI-CD-Workflow)
-* [매니페스트 관리 (Kustomize)](Kustomize-Strategy)
+* [매니페스트 관리 (Helm)](Kustomize-Strategy)
 * [저장소 및 컨테이너 레지스트리](Registry-Architecture)
 
 **3. 운영 및 관측성 레이어**
