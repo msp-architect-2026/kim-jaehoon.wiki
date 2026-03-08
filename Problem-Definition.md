@@ -78,7 +78,7 @@
 ### 서비스 대상
 * **Google microservices-demo (Online Boutique)**를 애플리케이션 소스로 사용합니다.
 * 총 10개 마이크로서비스로 구성된 e-commerce 데모 애플리케이션이며, Helm을 통해 클러스터에 배포됩니다.
-* 본 프로젝트에서는 upstream 소스를 직접 수정하지 않고, **Kustomize overlay**를 통해 레지스트리 및 환경 설정을 주입합니다.
+* 본 프로젝트에서는 upstream 소스를 직접 수정하지 않고, **Helm의 사용자 정의 values.yaml을 활용하여 프라이빗 레지스트리 경로 및 환경 설정을 주입(Override)**합니다.
 
 ### 제약 조건
 
