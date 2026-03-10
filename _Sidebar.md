@@ -40,4 +40,4 @@
 * [온프레미스 쿠버네티스 실무](On-Premises-Kubernetes)
 
 ### 📝 운영 및 회고
-* [프로젝트 회고 (KPT)](Project-Retrospective)
+* [프로젝트 회고](Project-Retrospective)
