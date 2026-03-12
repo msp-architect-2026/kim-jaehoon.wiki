@@ -59,10 +59,10 @@
 ### 하드웨어 구성
 | 구분 | 역할 | OS | CPU | RAM | Disk |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Management Server** | GitLab, Grafana, GitLab Runner | Rocky Linux 9 | 6코어 | 12GB | 100GB |
+| **Management Server** | GitLab, Grafana, GitLab Runner | Rocky Linux 9 | 8코어 | 16GB | 100GB |
 | **Control Plane** | kube-apiserver, Argo CD, MetalLB Controller, Calico | Ubuntu 22.04 LTS | 4코어 | 6GB | 30GB |
-| **Worker Node 1** | Online Boutique 서비스, Alloy | Ubuntu 22.04 LTS | 3코어 | 4GB | 30GB |
-| **Worker Node 2** | Online Boutique 서비스, Alloy | Ubuntu 22.04 LTS | 3코어 | 4GB | 30GB |
+| **Worker Node 1** | Online Boutique 서비스, Alloy | Ubuntu 22.04 LTS | 2코어 | 4GB | 30GB |
+| **Worker Node 2** | Online Boutique 서비스, Alloy | Ubuntu 22.04 LTS | 2코어 | 4GB | 30GB |
 
 ### 네트워크 구성
 | 항목 | 값 |
