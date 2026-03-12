@@ -2,7 +2,7 @@
 
 ## 개요
 
-본 문서는 온프레미스 클러스터의 네트워크 레이어를 구성하는 두 핵심 컴포넌트인 Calico와 MetalLB의 설계 의도, 설정 구조, 그리고 운영 중 발생한 트러블슈팅을 기록합니다.
+본 문서는 온프레미스 클러스터의 네트워크 레이어를 구성하는 두 핵심 컴포넌트인 Calico와 MetalLB의 설계 의도, 설정 구조, 그리고 운영 중 발생한 트러블슈팅을 기록한다.
 
 | 컴포넌트 | 역할 | 버전 |
 |---------|------|------|
@@ -15,11 +15,11 @@
 
 ### 선택 이유
 
-쿠버네티스 CNI 플러그인은 기본적으로 Pod 간 라우팅만 제공합니다. NetworkPolicy를 실제로 집행하려면 이를 지원하는 CNI가 필요합니다. Calico는 NetworkPolicy를 완전히 지원하며 온프레미스 베어메탈 환경에서 안정성이 검증된 프로젝트입니다.
+쿠버네티스 CNI 플러그인은 기본적으로 Pod 간 라우팅만 제공한다. NetworkPolicy를 실제로 집행하려면 이를 지원하는 CNI가 필요하다. Calico는 NetworkPolicy를 완전히 지원하며 온프레미스 베어메탈 환경에서 안정성이 검증된 프로젝트이다.
 
 ### 설치 방식
 
-Calico는 Tigera Operator 방식으로 설치합니다. Operator가 Calico 컴포넌트의 라이프사이클을 관리하며, Custom Resources를 통해 IPPool 등 세부 설정을 선언적으로 관리합니다.
+Calico는 Tigera Operator 방식으로 설치한다. Operator가 Calico 컴포넌트의 라이프사이클을 관리하며, Custom Resources를 통해 IPPool 등 세부 설정을 선언적으로 관리한다.
 ```
 설치 순서:
 1. Tigera Operator 배포
@@ -27,20 +27,20 @@ Calico는 Tigera Operator 방식으로 설치합니다. Operator가 Calico 컴�
 3. Custom Resources 적용 (IPPool CIDR 설정)
 ```
 
-Operator가 Ready 상태가 되기 전에 Custom Resources를 적용하면 CRD가 아직 등록되지 않아 오류가 발생합니다. 스크립트에서 `kubectl wait` 조건을 통해 이 순서를 보장합니다.
+Operator가 Ready 상태가 되기 전에 Custom Resources를 적용하면 CRD가 아직 등록되지 않아 오류가 발생한다. 스크립트에서 `kubectl wait` 조건을 통해 이 순서를 보장한다.
 
 ### CIDR 설정
 ```
 Pod Network CIDR : 10.244.0.0/16
 ```
 
-`kubeadm init` 시 지정한 `--pod-network-cidr` 값과 Calico Custom Resources의 IPPool CIDR이 반드시 일치해야 합니다. 불일치 시 Pod 간 통신 오류가 발생합니다.
+`kubeadm init` 시 지정한 `--pod-network-cidr` 값과 Calico Custom Resources의 IPPool CIDR이 반드시 일치해야 한다. 불일치 시 Pod 간 통신 오류가 발생한다.
 
 ---
 
 ### NetworkPolicy 설계
 
-Calico가 제공하는 NetworkPolicy 집행 기능을 활용하여 서비스 간 통신을 최소 권한 원칙으로 제한합니다. NetworkPolicy는 Helm Chart의 `templates/network-policy.yaml`에 정의되어 있으며, `values.yaml`의 `networkPolicy.enabled` 플래그로 활성화합니다.
+Calico가 제공하는 NetworkPolicy 집행 기능을 활용하여 서비스 간 통신을 최소 권한 원칙으로 제한한다. NetworkPolicy는 Helm Chart의 `templates/network-policy.yaml`에 정의되어 있으며, `values.yaml`의 `networkPolicy.enabled` 플래그로 활성화한다.
 
 **기본 정책 구조**
 
@@ -97,11 +97,11 @@ spec:
 
 ### 선택 이유
 
-온프레미스 환경에서 `LoadBalancer` 타입 서비스를 생성하면 External IP가 `<pending>` 상태로 유지됩니다. 일반 이더넷 환경에서는 BGP 라우터 없이 L2 모드만으로 동작하는 MetalLB가 가장 적합합니다.
+온프레미스 환경에서 `LoadBalancer` 타입 서비스를 생성하면 External IP가 `<pending>` 상태로 유지된다. 일반 이더넷 환경에서는 BGP 라우터 없이 L2 모드만으로 동작하는 MetalLB가 가장 적합하다.
 
 ### 동작 방식 (L2 모드)
 
-MetalLB는 ARP를 통해 지정된 IP 주소의 존재를 네트워크에 알립니다. 외부에서 해당 IP로 들어오는 트래픽은 MetalLB speaker가 실행 중인 노드로 유입되고, 이후 kube-proxy 규칙을 통해 서비스로 전달됩니다.
+MetalLB는 ARP를 통해 지정된 IP 주소의 존재를 네트워크에 알린다. 외부에서 해당 IP로 들어오는 트래픽은 MetalLB speaker가 실행 중인 노드로 유입되고, 이후 kube-proxy 규칙을 통해 서비스로 전달된다.
 ```
 외부 클라이언트
   → ARP 응답 (MetalLB speaker)
@@ -113,7 +113,7 @@ MetalLB는 ARP를 통해 지정된 IP 주소의 존재를 네트워크에 알립
 
 ### IP Pool 구성
 
-MetalLB는 `IPAddressPool`과 `L2Advertisement` 두 가지 CRD로 구성됩니다.
+MetalLB는 `IPAddressPool`과 `L2Advertisement` 두 가지 CRD로 구성된다.
 ```yaml
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
@@ -134,11 +134,11 @@ spec:
     - pool-l2
 ```
 
-IP Pool 설정 전 `setup-metallb-pool.sh`에서 Ping을 통해 대역 내 IP 충돌 여부를 검사합니다. 충돌이 감지되면 다른 대역을 입력하도록 중단합니다.
+IP Pool 설정 전 `setup-metallb-pool.sh`에서 Ping을 통해 대역 내 IP 충돌 여부를 검사한다. 충돌이 감지되면 다른 대역을 입력하도록 중단한다.
 
 ### IP 할당 설계
 
-MetalLB IP Pool은 크기가 제한적이므로 `LoadBalancer` 타입 서비스를 최소화합니다. Ingress-Nginx Controller 하나만 VIP를 점유하고, 모든 애플리케이션 트래픽은 Ingress 규칙을 통해 라우팅합니다.
+MetalLB IP Pool은 크기가 제한적이므로 `LoadBalancer` 타입 서비스를 최소화한다. Ingress-Nginx Controller 하나만 VIP를 점유하고, 모든 애플리케이션 트래픽은 Ingress 규칙을 통해 라우팅한다.
 
 | 서비스 | 타입 | VIP 할당 |
 |--------|------|---------|
