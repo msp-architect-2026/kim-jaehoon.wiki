@@ -47,7 +47,7 @@ Calico가 제공하는 NetworkPolicy 집행 기능을 활용하여 서비스 간
 <details>
 <summary><b>1. 기본 차단 정책 (Default Deny)</b></summary>
 
-모든 Pod의 인바운드·아웃바운드를 전면 차단하는 정책을 먼저 적용합니다. 이후 서비스별 정책에서 필요한 통신만 명시적으로 허용합니다.
+모든 Pod의 인바운드·아웃바운드를 전면 차단하는 정책을 먼저 적용합니다. 이후 서비스별 정책에서 필요한 통신만 명시적으로 허용한다.
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -64,7 +64,7 @@ spec:
 <details>
 <summary><b>2. 시스템 필수 정책</b></summary>
 
-기본 차단 이후 클러스터 운영에 반드시 필요한 통신을 허용합니다.
+기본 차단 이후 클러스터 운영에 반드시 필요한 통신을 허용한다.
 
 | 정책 | 허용 대상 | 이유 |
 |------|----------|------|
@@ -76,7 +76,7 @@ spec:
 <details>
 <summary><b>3. 서비스별 통신 정책</b></summary>
 
-각 서비스는 실제 호출 관계에 따라 Ingress/Egress를 개별 정의합니다. 호출하는 쪽과 호출받는 쪽 양방향을 모두 명시합니다.
+각 서비스는 실제 호출 관계에 따라 Ingress/Egress를 개별 정의한다. 호출하는 쪽과 호출받는 쪽 양방향을 모두 명시한다.
 
 | 서비스 | Ingress (받는 트래픽) | Egress (보내는 트래픽) |
 |--------|---------------------|----------------------|
@@ -155,15 +155,15 @@ MetalLB IP Pool은 크기가 제한적이므로 `LoadBalancer` 타입 서비스�
 
 **현상**
 
-`frontend-external` 서비스가 `LoadBalancer` 타입으로 생성되어, Ingress-Nginx Controller와 함께 2개의 VIP를 요구했습니다. MetalLB IP Pool에 IP가 1개만 남은 상황에서 한 서비스가 `<pending>` 상태로 유지되었습니다.
+`frontend-external` 서비스가 `LoadBalancer` 타입으로 생성되어, Ingress-Nginx Controller와 함께 2개의 VIP를 요구했다. MetalLB IP Pool에 IP가 1개만 남은 상황에서 한 서비스가 `<pending>` 상태로 유지되었다.
 
 **원인**
 
-Google Online Boutique 원본 매니페스트에는 `frontend-external`이 `LoadBalancer` 타입으로 정의되어 있습니다. Ingress-Nginx 기반 구조에서는 이 서비스가 불필요하게 VIP를 소비합니다.
+Google Online Boutique 원본 매니페스트에는 `frontend-external`이 `LoadBalancer` 타입으로 정의되어 있다. Ingress-Nginx 기반 구조에서는 이 서비스가 불필요하게 VIP를 소비한다.
 
 **해결**
 
-`frontend-external` 서비스를 `ClusterIP`로 변경했습니다. 외부 트래픽 진입은 Ingress-Nginx Controller의 VIP 하나로 통일합니다.
+`frontend-external` 서비스를 `ClusterIP`로 변경했다. 외부 트래픽 진입은 Ingress-Nginx Controller의 VIP 하나로 통일한다.
 
 **최종 트래픽 흐름**
 ```
