@@ -2,7 +2,7 @@
 
 ## 프로젝트 개요
 
-본 프로젝트는 온프레미스 베어메탈 환경에서 GitOps 기반 마이크로서비스 플랫폼을 1인으로 설계하고 구축한 포트폴리오입니다. 클라우드 매니지드 서비스 없이 CI/CD 파이프라인, 컨테이너 오케스트레이션, 관측성 스택을 직접 구현하여, 배포 자동화·장애 감지·인프라 변경 추적 전 과정을 GitOps 원칙으로 통합 운영하는 것을 목표로 합니다.
+본 프로젝트는 온프레미스 베어메탈 환경에서 GitOps 기반 마이크로서비스 플랫폼을 1인으로 설계하고 구축한 포트폴리오임. 클라우드 매니지드 서비스 없이 CI/CD 파이프라인, 컨테이너 오케스트레이션, 관측성 스택을 직접 구현하여, 배포 자동화·장애 감지·인프라 변경 추적 전 과정을 GitOps 원칙으로 통합 운영하는 것을 목표로 함.
 
 - 프로젝트명: MSP Architect 2026
 - 프로젝트 기간: 2026.02.26 ~ 2026.03.12 (2주)
@@ -13,7 +13,7 @@
 
 ## 프로젝트 목표
 
-1. GitOps 원칙 구현: Git을 단일 진실 공급원으로 하여 인프라 상태를 선언적으로 관리
+1. GitOps 원칙 구현: Git을 단일 진실 공급원으로 하여 인프라 상태를 선언적으로 관리하는 것
 2. 배포 자동화: 코드 커밋부터 프로덕션 배포까지 수동 개입 없는 완전 자동화 파이프라인 구축
 3. 관측성 확보: 메트릭·로그·트레이스 통합 수집으로 시스템 상태 실시간 가시화
 4. 온프레미스 제약 극복: LoadBalancer, DNS, Registry 등 클라우드 매니지드 서비스 없이 모든 레이어 직접 설계
@@ -33,7 +33,7 @@
 
 ## 해결하려는 문제
 
-온프레미스 환경에서 마이크로서비스를 운영할 때 발생하는 전형적인 문제 상황을 시나리오로 설정했습니다.
+온프레미스 환경에서 마이크로서비스를 운영할 때 발생하는 전형적인 문제 상황을 시나리오로 설정함.
 
 <details>
 <summary>Before: 수동 운영의 한계</summary>
@@ -66,37 +66,37 @@
 <details>
 <summary>인프라 구성</summary>
 
-```
+
 ┌─────────────────────────────────────────────────────────┐
-│  Management Server (Rocky Linux 9)                      │
-│  - GitLab (SCM + CI/CD + Registry)                      │
-│  - Grafana (통합 대시보드)                                 │
-│  - GitLab Runner (CI 실행 환경)                           │
-│  ────────────────────────────────────────────────────    │
-│  CPU: 6코어 | RAM: 12GB | Disk: 100GB                   │
+│ Management Server (Rocky Linux 9) │
+│ - GitLab (SCM + CI/CD + Registry) │
+│ - Grafana (통합 대시보드) │
+│ - GitLab Runner (CI 실행 환경) │
+│ ──────────────────────────────────────────────────── │
+│ CPU: 6코어 | RAM: 12GB | Disk: 100GB │
 └─────────────────────────────────────────────────────────┘
-                          ▼ GitOps Sync
+▼ GitOps Sync
 ┌─────────────────────────────────────────────────────────┐
-│  Kubernetes Cluster (Ubuntu 22.04 LTS)                  │
-│                                                           │
-│  [Control Plane]                                         │
-│  - kubeadm, kubelet, kube-apiserver                     │
-│  - ArgoCD, MetalLB Controller, Calico                   │
-│  CPU: 4코어 | RAM: 6GB                                    │
-│                                                           │
-│  [Worker Node 1]                [Worker Node 2]          │
-│  - Online Boutique Services    - Online Boutique Services│
-│  - Alloy (관측성 에이전트)         - Alloy (관측성 에이전트)   │
-│  CPU: 3코어 | RAM: 4GB          CPU: 3코어 | RAM: 4GB    │
+│ Kubernetes Cluster (Ubuntu 22.04 LTS) │
+│ │
+│ [Control Plane] │
+│ - kubeadm, kubelet, kube-apiserver │
+│ - ArgoCD, MetalLB Controller, Calico │
+│ CPU: 4코어 | RAM: 6GB │
+│ │
+│ [Worker Node 1] [Worker Node 2] │
+│ - Online Boutique Services - Online Boutique Services│
+│ - Alloy (관측성 에이전트) - Alloy (관측성 에이전트) │
+│ CPU: 3코어 | RAM: 4GB CPU: 3코어 | RAM: 4GB │
 └─────────────────────────────────────────────────────────┘
-```
+
 
 </details>
 
 <details>
 <summary>리소스 제약</summary>
 
-총 13코어, 22GB RAM의 제한된 온프레미스 환경에서 GitLab, Kubernetes, 관측성 스택을 모두 운영해야 했으며, 이는 다음과 같은 설계 제약으로 작용했습니다:
+총 13코어, 22GB RAM의 제한된 온프레미스 환경에서 GitLab, Kubernetes, 관측성 스택을 모두 운영해야 하며, 이는 다음과 같은 설계 제약으로 작용함.
 
 - Service Mesh(Istio, Linkerd) 미적용: 컨트롤 플레인만 최소 1~2GB RAM 추가 소비
 - HA 구성 제외: Control Plane 3대 구성 시 최소 18GB RAM 추가 필요
