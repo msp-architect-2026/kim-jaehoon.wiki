@@ -14,7 +14,7 @@
 
 | 역할 | OS | CPU | 메모리 | 용도 |
 |---|---|---|---|---|
-| 관리 서버 | Rocky Linux 9 | - | - | GitLab EE, Prometheus, Loki, Grafana, Alertmanager (Docker Compose) |
+| 관리 서버 | Rocky Linux 9 | 8코어 | 16GB | GitLab EE, Prometheus, Loki, Grafana, Alertmanager (Docker Compose) |
 | k8s-master | Ubuntu 22.04 LTS | 3코어 | 4GB | Kubernetes Control Plane |
 | k8s-worker1 | Ubuntu 22.04 LTS | 2코어 | 4GB | 애플리케이션 파드 |
 | k8s-worker2 | Ubuntu 22.04 LTS | 2코어 | 4GB | 애플리케이션 파드 |
