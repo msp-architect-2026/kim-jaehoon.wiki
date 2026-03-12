@@ -66,30 +66,30 @@
 <details>
 <summary>인프라 구성</summary>
 
-
+```
 ┌─────────────────────────────────────────────────────────┐
-│ Management Server (Rocky Linux 9) │
-│ - GitLab (SCM + CI/CD + Registry) │
-│ - Grafana (통합 대시보드) │
-│ - GitLab Runner (CI 실행 환경) │
-│ ──────────────────────────────────────────────────── │
-│ CPU: 6코어 | RAM: 12GB | Disk: 100GB │
+│  Management Server (Rocky Linux 9)                      │
+│  - GitLab (SCM + CI/CD + Registry)                      │
+│  - Grafana (통합 대시보드)                                 │
+│  - GitLab Runner (CI 실행 환경)                           │
+│  ────────────────────────────────────────────────────    │
+│  CPU: 6코어 | RAM: 12GB | Disk: 100GB                   │
 └─────────────────────────────────────────────────────────┘
-▼ GitOps Sync
+                          ▼ GitOps Sync
 ┌─────────────────────────────────────────────────────────┐
-│ Kubernetes Cluster (Ubuntu 22.04 LTS) │
-│ │
-│ [Control Plane] │
-│ - kubeadm, kubelet, kube-apiserver │
-│ - ArgoCD, MetalLB Controller, Calico │
-│ CPU: 4코어 | RAM: 6GB │
-│ │
-│ [Worker Node 1] [Worker Node 2] │
-│ - Online Boutique Services - Online Boutique Services│
-│ - Alloy (관측성 에이전트) - Alloy (관측성 에이전트) │
-│ CPU: 3코어 | RAM: 4GB CPU: 3코어 | RAM: 4GB │
+│  Kubernetes Cluster (Ubuntu 22.04 LTS)                  │
+│                                                           │
+│  [Control Plane]                                         │
+│  - kubeadm, kubelet, kube-apiserver                     │
+│  - ArgoCD, MetalLB Controller, Calico                   │
+│  CPU: 4코어 | RAM: 6GB                                    │
+│                                                           │
+│  [Worker Node 1]                [Worker Node 2]          │
+│  - Online Boutique Services    - Online Boutique Services│
+│  - Alloy (관측성 에이전트)         - Alloy (관측성 에이전트)   │
+│  CPU: 3코어 | RAM: 4GB          CPU: 3코어 | RAM: 4GB    │
 └─────────────────────────────────────────────────────────┘
-
+```
 
 </details>
 
