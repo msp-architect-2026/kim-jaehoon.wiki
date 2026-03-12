@@ -124,6 +124,7 @@ kubeadm init \
 | 네임스페이스 | 용도 | 주요 리소스 |
 |---|---|---|
 | `boutique` | 애플리케이션 서비스 | 10개 마이크로서비스, redis-cart, NetworkPolicy |
+| `argocd` | GitOps 컨트롤러 | Argo CD, repo secret, Application CR |
 | `ingress-nginx` | 트래픽 진입점 | Ingress-Nginx Controller, MetalLB VIP |
 | `metallb-system` | L2 로드밸런서 | MetalLB Controller, Speaker DaemonSet |
 | `monitoring` | 관측성 에이전트 | Alloy DaemonSet, kube-state-metrics, node-exporter |
@@ -146,9 +147,10 @@ Google Online Boutique 10개 서비스 중 로드제너레이터(loadgenerator)�
 | cartservice | C# | 장바구니 관리 | Redis 세션 스토어 의존 |
 | checkoutservice | Go | 결제 처리 (6개 서비스 직렬 호출) | 타임아웃 병목 주의 |
 | paymentservice | Node.js | 결제 승인 | |
-| shoppingservice | Go | 배송비 계산 | |
+| shippingservice | Go | 배송비 계산 | |
 | redis-cart | Redis | 장바구니 세션 스토리지 | PVC 영속화 적용 |
 | recommendationservice | Python | 상품 추천 | 부하 테스트 시 비활성화 |
+| emailservice | Go | 주문 확인 이메일 발송 | 부하 테스트 시 비활성화 |
 | adservice | Java | 광고 배너 | 부하 테스트 시 비활성화 |
 
 ### 파드 분산 전략
@@ -180,7 +182,7 @@ topologySpreadConstraints:
 | currencyservice | 2 | 3 | 60% |
 | productcatalogservice | 2 | 3 | 60% |
 | cartservice | 1 | 3 | 60% |
-| shoppingservice | 1 | 3 | 60% |
+| shippingservice | 1 | 3 | 60% |
 
 minReplicas를 2로 설정하는 이유는 초기 배포 시점부터 양 워커 노드에 분산 배치되도록 강제하기 위해서다.
 minReplicas가 1이면 스케일아웃 전까지 파드가 한 노드에만 존재하게 된다.
