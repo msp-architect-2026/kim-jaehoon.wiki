@@ -2,7 +2,7 @@
 
 ## 개요
 
-본 문서는 애플리케이션 매니페스트 관리 방식과 Helm Chart 구조를 기록합니다. 초기 Kustomize 구조에서 Helm으로 전환한 배경, Chart 설계 원칙, values 계층 구조를 포함합니다.
+본 문서는 애플리케이션 매니페스트 관리 방식과 Helm Chart 구조를 기록한다. 초기 Kustomize 구조에서 Helm으로 전환한 배경, Chart 설계 원칙, values 계층 구조를 포함한다.
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### 전환 배경
 
-초기에는 Google Online Boutique 공식 저장소의 Kustomize base를 그대로 사용하고, overlays/dev에서 이미지 태그만 갱신하는 방식으로 운영했습니다. 운영 과정에서 세 가지 한계가 명확해졌습니다.
+초기에는 Google Online Boutique 공식 저장소의 Kustomize base를 그대로 사용하고, overlays/dev에서 이미지 태그만 갱신하는 방식으로 운영하였다. 운영 과정에서 세 가지 한계가 명확해졌다.
 
 | 한계 | 내용 |
 |------|------|
@@ -18,7 +18,7 @@
 | 환경별 분리 한계 | overlays 구조로는 값 하나를 오버라이드하기 위해 전체 리소스를 복사해야 하는 경우가 발생 |
 | 반복 코드 | 10개 서비스에 대해 동일한 구조의 Deployment, Service, HPA를 개별 파일로 관리하면서 변경 시 다수 파일을 동시에 수정해야 함 |
 
-Helm은 `range` 루프와 `values.yaml` 계층 구조로 세 가지 문제를 모두 해결합니다.
+Helm은 `range` 루프와 `values.yaml` 계층 구조로 세 가지 문제를 모두 해결한다.
 
 ### 전환 전후 비교
 
@@ -52,7 +52,7 @@ boutique-chart/
 
 ### range 루프 기반 단일 템플릿
 
-10개 서비스를 개별 파일로 관리하지 않고, 단일 템플릿에서 `range`로 순회하여 리소스를 생성합니다.
+10개 서비스를 개별 파일로 관리하지 않고, 단일 템플릿에서 `range`로 순회하여 리소스를 생성한다.
 ```yaml
 # deployment.yaml
 {{- range $svcName, $svc := .Values.services }}
@@ -68,11 +68,11 @@ metadata:
 {{- end }}
 ```
 
-`enabled: false`로 설정된 서비스는 루프에서 건너뛰므로 클러스터에 리소스가 생성되지 않습니다. 현재 adservice, emailservice, recommendationservice가 비활성화 상태입니다.
+`enabled: false`로 설정된 서비스는 루프에서 건너뛰므로 클러스터에 리소스가 생성되지 않는다. 현재 adservice, emailservice, recommendationservice가 비활성화 상태이다.
 
 ### helpers.tpl 공통 함수
 
-보안 컨텍스트, 토폴로지 분산 제약, 프로브 설정 등 모든 서비스에 공통으로 적용되는 설정을 `_helpers.tpl`에 함수로 정의합니다. Deployment 템플릿은 이 함수를 호출하는 방식으로 일관성을 유지합니다.
+보안 컨텍스트, 토폴로지 분산 제약, 프로브 설정 등 모든 서비스에 공통으로 적용되는 설정을 `_helpers.tpl`에 함수로 정의한다. Deployment 템플릿은 이 함수를 호출하는 방식으로 일관성을 유지한다.
 ```yaml
 # deployment.yaml 내 사용 예시
 {{- include "boutique.podSecurityContext" $ | nindent 6 }}
@@ -80,7 +80,7 @@ metadata:
 {{- include "boutique.topologySpreadConstraints" ... | nindent 6 }}
 ```
 
-서비스별로 `securityContext`를 직접 정의한 경우(frontend)에는 공통 함수 대신 해당 값을 우선 적용합니다.
+서비스별로 `securityContext`를 직접 정의한 경우(frontend)에는 공통 함수 대신 해당 값을 우선 적용한다.
 
 ---
 
@@ -88,7 +88,7 @@ metadata:
 
 ### 2단계 오버라이드
 
-Argo CD는 두 개의 values 파일을 순서대로 병합하여 적용합니다.
+Argo CD는 두 개의 values 파일을 순서대로 병합하여 적용한다.
 ```yaml
 # argocd-application.yaml
 helm:
@@ -97,7 +97,7 @@ helm:
     - values-dev.yaml   # 2. 환경별 오버라이드 (우선 적용)
 ```
 
-`values-dev.yaml`에는 변경이 필요한 값만 작성합니다. 나머지는 `values.yaml`의 기본값을 그대로 사용합니다.
+`values-dev.yaml`에는 변경이 필요한 값만 작성한다. 나머지는 `values.yaml`의 기본값을 그대로 사용한다.
 ```yaml
 # values-dev.yaml
 global:
@@ -111,7 +111,7 @@ topologySpreadConstraints:
 
 ### image.tag CI 자동 갱신
 
-CI 파이프라인은 빌드 완료 후 `values.yaml`의 `image.tag`를 `CI_COMMIT_SHORT_SHA`로 갱신합니다.
+CI 파이프라인은 빌드 완료 후 `values.yaml`의 `image.tag`를 `CI_COMMIT_SHORT_SHA`로 갱신한다.
 ```yaml
 # values.yaml — CI 갱신 대상
 services:
@@ -121,7 +121,7 @@ services:
       tag: 8f0fcd7a   ← CI가 자동 업데이트
 ```
 
-`yq`를 사용하여 해당 서비스의 `tag` 필드만 정밀하게 수정합니다. 다른 서비스나 설정값에는 영향을 주지 않습니다.
+`yq`를 사용하여 해당 서비스의 `tag` 필드만 정밀하게 수정한다. 다른 서비스나 설정값에는 영향을 주지 않는다.
 
 ---
 
@@ -129,7 +129,7 @@ services:
 
 ### 활성화 기준
 
-HPA는 트래픽과 직접적인 관계가 있는 서비스에만 활성화합니다.
+HPA는 트래픽과 직접적인 관계가 있는 서비스에만 활성화한다.
 
 | 서비스 | HPA | maxReplicas | 근거 |
 |--------|-----|-------------|------|
@@ -144,7 +144,7 @@ HPA는 트래픽과 직접적인 관계가 있는 서비스에만 활성화합�
 
 ### scaleDown 안정화
 
-트래픽 급감 시 Pod이 즉시 줄어드는 것을 방지하기 위해 scaleDown 안정화 윈도우를 설정합니다.
+트래픽 급감 시 Pod이 즉시 줄어드는 것을 방지하기 위해 scaleDown 안정화 윈도우를 설정한다.
 ```yaml
 hpa:
   scaleDownStabilizationWindow: 60   # 전역 기본값 (초)
@@ -158,11 +158,11 @@ behavior:
         periodSeconds: 15
 ```
 
-60초 동안 스케일 다운 권고를 누적하여 가장 보수적인 값을 적용합니다. 일시적 트래픽 감소로 인한 불필요한 축소를 방지합니다.
+60초 동안 스케일 다운 권고를 누적하여 가장 보수적인 값을 적용한다. 일시적 트래픽 감소로 인한 불필요한 축소를 방지한다.
 
 ### maxReplicas와 노드 한계
 
-Worker Node가 2대이고 `podAntiAffinity` 없이 `topologySpreadConstraints`를 사용하므로, 이론적으로는 Pod이 한 노드에 몰릴 수 있습니다. maxReplicas는 워커 노드 수와 서비스별 호출 빈도를 고려하여 보수적으로 설정했습니다.
+Worker Node가 2대이고 `podAntiAffinity` 없이 `topologySpreadConstraints`를 사용하므로, 이론적으로는 Pod이 한 노드에 몰릴 수 있다. maxReplicas는 워커 노드 수와 서비스별 호출 빈도를 고려하여 보수적으로 설정하였다.
 
 ---
 
@@ -182,4 +182,4 @@ Worker Node가 2대이고 `podAntiAffinity` 없이 `topologySpreadConstraints`�
 | emailservice | X | checkout 비동기 호출, 실패해도 결제 완료 |
 | recommendationservice | X | 없어도 구매 가능 |
 
-비활성화된 서비스는 `values.yaml`에 정의는 유지하되 `enabled: false`로 설정합니다. 필요 시 값 하나만 변경하여 즉시 활성화할 수 있습니다.
+비활성화된 서비스는 `values.yaml`에 정의는 유지하되 `enabled: false`로 설정한다. 필요 시 값 하나만 변경하여 즉시 활성화할 수 있다.
