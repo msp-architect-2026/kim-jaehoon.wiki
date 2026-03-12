@@ -1,61 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>환경 구성 및 서비스 배치</h1>
-<h2>개요</h2>
-<p>이 페이지는 프로젝트의 물리적 인프라 구성과 Kubernetes 클러스터 위에 서비스가 어떻게 배치되는지를 설명한다.</p>
-<p>온프레미스 베어메탈 환경에서 관리형 클라우드 서비스 없이 전체 스택을 직접 구축하는 것이 이 프로젝트의 핵심 전제다.</p>
-<hr>
-<h2>물리 환경 구성</h2>
-<h3>서버 구성</h3>
-
-역할 | OS | CPU | 메모리 | 용도
--- | -- | -- | -- | --
-관리 서버 | Rocky Linux 9 | 8코어 | 14GB | GitLab EE, Prometheus, Loki, Grafana, Alertmanager (Docker Compose)
-k8s-master | Ubuntu 22.04 LTS | 3코어 | 4GB | Kubernetes Control Plane
-k8s-worker1 | Ubuntu 22.04 LTS | 2코어 | 4GB | 애플리케이션 파드
-k8s-worker2 | Ubuntu 22.04 LTS | 2코어 | 4GB | 애플리케이션 파드
-
-
-<p>minReplicas를 2로 설정하는 이유는 초기 배포 시점부터 양 워커 노드에 분산 배치되도록 강제하기 위해서다.
-minReplicas가 1이면 스케일아웃 전까지 파드가 한 노드에만 존재하게 된다.</p>
-<p>maxReplicas를 5에서 3으로 축소한 이유는 부하 테스트 결과에서 과도한 스케일아웃이 노드 OOM을 유발했기 때문이다.
-서비스가 느려지는 것보다 서비스가 죽는 것이 더 나쁘다는 판단으로 안정성을 우선했다.</p>
-<h3>PriorityClass — Eviction 우선순위</h3>
-<p>메모리 압박 시 파드 Eviction 순서를 비즈니스 중요도에 따라 4계층으로 설계한다.</p>
-<pre><code>boutique-critical   (1000) → frontend, cartservice, redis-cart,
-                             checkoutservice, paymentservice, ingress-nginx
-boutique-standard   (500)  → shippingservice
-boutique-infrastructure (100) → Argo CD
-boutique-observable (10)   → Alloy, kube-state-metrics
-</code></pre>
-<p>관측 도구가 가장 먼저 제거되도록 설계한 이유는 <strong>소비자 구매 플로우가 관측보다 우선</strong>이기 때문이다.
-Alloy가 죽는 구간은 <code>kubectl logs --previous</code>로 엔지니어가 수동 보완한다.</p>
-<hr>
-<h2>redis-cart 영속화</h2>
-<p>redis-cart는 기본적으로 in-memory 스토리지다.
-파드가 재시작되면 장바구니 데이터가 전부 사라진다.</p>
-<p>이를 방지하기 위해 워커 노드의 로컬 디스크를 PersistentVolume으로 연결한다.</p>
-<pre><code>StorageClass: local-storage (WaitForFirstConsumer)
-PersistentVolume: worker 노드 /data/redis-cart (1Gi)
-PersistentVolumeClaim: redis-cart-pvc (boutique NS)
-</code></pre>
-<p><code>WaitForFirstConsumer</code> 바인딩 모드를 사용하는 이유는 파드가 스케줄링될 노드가 확정된 후에 PV를 바인딩해야 파드와 PV가 같은 노드에 위치하기 때문이다.</p>
-<blockquote>
-<p><strong>트레이드오프:</strong> local PV는 노드 종속성을 가진다. 해당 노드가 다운되면 redis-cart도 함께 중단된다.
-프로덕션 환경에서는 Longhorn 또는 NFS 기반 StorageClass로 교체하여 노드 종속성을 제거해야 한다.</p>
-</blockquote>
-<hr>
-<h2>관련 페이지</h2>
-<ul>
-<li>네트워크 설계 (MetalLB / Calico) → <a href="https://claude.ai/chat/Networking-Design">네트워크 (Calico / MetalLB)</a></li>
-<li>트래픽 제어 (Ingress-Nginx) → <a href="https://claude.ai/chat/Traffic-Control">트래픽 제어 (Ingress-NGINX)</a></li>
-<li>배포 파이프라인 → <a href="https://claude.ai/chat/CI-CD-Workflow">배포 파이프라인 (CI/CD)</a></li>
-<li>부하 테스트 결과 → <a href="https://claude.ai/chat/Test-Results-Analysis">결과 및 분석</a></li>
-</ul>
-<hr>
-<p><em>마지막 업데이트: 2026-03</em></p></body></html><!--EndFragment-->
-</body>
-</html># 환경 구성 및 서비스 배치
+# 환경 구성 및 서비스 배치
 
 ## 개요
 
@@ -285,10 +228,10 @@ PersistentVolumeClaim: redis-cart-pvc (boutique NS)
 
 ## 관련 페이지
 
-- 네트워크 설계 (MetalLB / Calico) → [[네트워크 (Calico / MetalLB)](https://claude.ai/chat/Networking-Design)](Networking-Design)
-- 트래픽 제어 (Ingress-Nginx) → [[트래픽 제어 (Ingress-NGINX)](https://claude.ai/chat/Traffic-Control)](Traffic-Control)
-- 배포 파이프라인 → [[배포 파이프라인 (CI/CD)](https://claude.ai/chat/CI-CD-Workflow)](CI-CD-Workflow)
-- 부하 테스트 결과 → [[결과 및 분석](https://claude.ai/chat/Test-Results-Analysis)](Test-Results-Analysis)
+- 네트워크 설계 (MetalLB / Calico) → [네트워크 (Calico / MetalLB)](Networking-Design)
+- 트래픽 제어 (Ingress-Nginx) → [트래픽 제어 (Ingress-NGINX)](Traffic-Control)
+- 배포 파이프라인 → [배포 파이프라인 (CI/CD)](CI-CD-Workflow)
+- 부하 테스트 결과 → [결과 및 분석](Test-Results-Analysis)
 
 ---
 
