@@ -124,7 +124,6 @@ kubeadm init \
 | 네임스페이스 | 용도 | 주요 리소스 |
 |---|---|---|
 | `boutique` | 애플리케이션 서비스 | 10개 마이크로서비스, redis-cart, NetworkPolicy |
-| `argocd` | GitOps 컨트롤러 | Argo CD, repo secret, Application CR |
 | `ingress-nginx` | 트래픽 진입점 | Ingress-Nginx Controller, MetalLB VIP |
 | `metallb-system` | L2 로드밸런서 | MetalLB Controller, Speaker DaemonSet |
 | `monitoring` | 관측성 에이전트 | Alloy DaemonSet, kube-state-metrics, node-exporter |
