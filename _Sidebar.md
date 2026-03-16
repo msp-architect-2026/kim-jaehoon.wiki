@@ -30,14 +30,11 @@
 **4. 시나리오**
 * [성능 테스트](Performance-Test)
 * [결과 및 분석](Test-Results-Analysis)
-* [테스트 과정 스크린샷](Test-Process-Screenshots)
 
 ### 🔥 트러블슈팅
 * [트러블슈팅 인덱스](Troubleshooting-Index)
 * [장애 복구 보고서](Troubleshooting-Archive)
 
-### 📚 기술 지식 베이스
-* [온프레미스 쿠버네티스 실무](On-Premises-Kubernetes)
 
 ### 📝 운영 및 회고
 * [프로젝트 회고](Project-Retrospective)
