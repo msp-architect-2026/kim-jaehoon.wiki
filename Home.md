@@ -24,9 +24,3 @@
 
 ---
 
-## 🎬 데모 및 증빙 자료
-
-* [✅ 파이프라인 흐름 (CI/CD 증빙)](Pipeline-Flow-Evidence)
-* [✅ 장애 탐지 및 실시간 알림 (Slack)](Alerting-Evidence)
-* [✅ 아르고 CD 동기화 및 롤백 증빙](ArgoCD-Rollback-Evidence)
-* [✅ 통합 모니터링 (그라파나 / 로키) 증빙](Observability-Evidence)
